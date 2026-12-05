@@ -1,0 +1,66 @@
+[
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-1-the-spark-from-one-trader-to-one-big-question/1-the-trader-who-started-everything",
+    "destination": "/blogs/the-trader-who-started-everything"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-1-the-spark-from-one-trader-to-one-big-question/2-from-curiosity-to-plans",
+    "destination": "/blogs/from-curiosity-to-plans"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-2-the-build-contracts-indexers-bots-and-many-late-nights/1-fullstack-engineer-meets-perp-dex-engine",
+    "destination": "/blogs/fullstack-engineer-meets-perp-dex-engine"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-2-the-build-contracts-indexers-bots-and-many-late-nights/2-first-testnet-position",
+    "destination": "/blogs/first-copied-position-on-testnet"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-2-the-build-contracts-indexers-bots-and-many-late-nights/3-leaderboard-10-hours-to-3-minutes",
+    "destination": "/blogs/leaderboard-from-10-hours-to-3-minutes"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-2-the-build-contracts-indexers-bots-and-many-late-nights/4-five-months-four-hours-mvp",
+    "destination": "/blogs/five-months-four-hours-one-mvp"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-3-the-high-when-it-worked-until-it-really-didn-t/1-my-passion-was-not-their-passion",
+    "destination": "/blogs/my-passion-was-not-their-passion"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-3-the-high-when-it-worked-until-it-really-didn-t/2-the-backtest-that-sent-me-to-the-moon-too-early",
+    "destination": "/blogs/the-backtest-that-looked-too-good"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-3-the-high-when-it-worked-until-it-really-didn-t/3-great-systems-don-t-automatically-make-great-trades",
+    "destination": "/blogs/great-systems-do-not-make-great-trades"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-3-the-high-when-it-worked-until-it-really-didn-t/4-the-rule-i-broke-before-the-wall-hit-me",
+    "destination": "/blogs/the-rule-i-broke-after-shipping-v2"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-4-the-edge-when-the-dream-sent-me-the-invoice/1-alone-with-the-invoice-the-hardest-bug-was-my-own-assumption",
+    "destination": "/blogs/hardest-bug-was-my-own-assumption"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-4-the-edge-when-the-dream-sent-me-the-invoice/2-from-copy-trading-to-strategy-building-the-backtest-that-fees-destroyed",
+    "destination": "/blogs/the-backtest-that-fees-destroyed"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-4-the-edge-when-the-dream-sent-me-the-invoice/3-the-detour-that-taught-me-how-to-restart",
+    "destination": "/blogs/the-detour-that-taught-me-how-to-restart"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-5-today-still-here-still-building-slightly-wiser/1-the-v3-reset-still-here-with-half-the-code",
+    "destination": "/blogs/the-v3-reset-deleting-half-the-codebase"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-5-today-still-here-still-building-slightly-wiser/2-simulation-first-real-money-later",
+    "destination": "/blogs/simulation-first-real-money-later"
+  },
+  {
+    "source": "/blogs/building-luckyplans-a-founder-journey/part-5-today-still-here-still-building-slightly-wiser/3-the-next-plan-validate-hard-before-going-live-again",
+    "destination": "/blogs/validate-hard-before-going-live-again"
+  }
+]

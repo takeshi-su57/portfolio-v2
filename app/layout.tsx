@@ -1,39 +1,36 @@
-import type { Metadata } from "next";
-import "aos/dist/aos.css";
+import type { Metadata, Viewport } from "next";
 import "@/styles/global.css";
-import AosInitializer from "@/components/AosInitializer";
-import { resumeData } from "@/data/resume";
+import { profile } from "@/data/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: {
-    default: resumeData.seoProfile.defaultTitle,
-    template: resumeData.seoProfile.titleTemplate,
+    default: profile.seo.defaultTitle,
+    template: profile.seo.titleTemplate,
   },
-  description: resumeData.seoProfile.description,
+  description: profile.seo.description,
   openGraph: {
-    title: resumeData.seoProfile.defaultTitle,
-    description: resumeData.seoProfile.description,
-    type: resumeData.seoProfile.ogType,
-    url: resumeData.socials.website,
+    title: profile.seo.defaultTitle,
+    description: profile.seo.description,
+    type: "website",
+    url: profile.siteUrl,
+    siteName: profile.fullName,
   },
   twitter: {
     card: "summary_large_image",
-    title: resumeData.seoProfile.defaultTitle,
-    description: resumeData.seoProfile.description,
+    title: profile.seo.defaultTitle,
+    description: profile.seo.description,
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#f8faf6",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <AosInitializer />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

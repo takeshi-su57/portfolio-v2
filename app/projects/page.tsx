@@ -1,51 +1,128 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FaArrowLeft } from "react-icons/fa6";
-import { EditorialHeading, Footer, Layout, ProjectGrid, Section } from "@/components";
-import { resumeData } from "@/data/resume";
-import { getGithubProfile } from "@/lib/github";
+import { WorkCard } from "@/components/Lists";
+import { Page } from "@/components/Page";
+import { PlatformPreview } from "@/components/PlatformPreview";
+import { luckyplan } from "@/data/luckyplan";
+import { archive, caseStudies } from "@/data/work";
 
 export const metadata: Metadata = {
-  title: "Projects",
-  description: `${resumeData.fullName} projects and GitHub repositories`,
+  title: "Work",
+  description:
+    "LuckyPlan, a research platform for perpetual-DEX trading, plus client case studies across DeFi, trading and AI products.",
 };
 
-export default async function ProjectsPage() {
-  const profile = await getGithubProfile(resumeData.githubUsername);
-
+export default function ProjectsPage() {
   return (
-    <Layout activePage="projects" avatarUrl={profile?.avatar_url}>
-      <main className="bg-[var(--surface)] text-[var(--text)]">
-        <Section className="border-t-0 !pb-12 !pt-20 md:!pt-24">
-          <Link
-            href="/"
-            aria-label="Back to home"
-            className="mb-6 inline-flex items-center gap-2 text-[13px] text-[var(--muted)] hover:text-[var(--text)]"
-          >
-            <FaArrowLeft className="text-[12px]" />
-            Back to Home
-          </Link>
-          <EditorialHeading
-            as="h1"
-            eyebrow="Projects"
-            title="Selected Case Studies"
-            description="Founder-relevant case studies across Web3, AI, and production product delivery."
-          />
-        </Section>
+    <Page active="work">
+      <section className="page-hero">
+        <div className="shell page-hero-inner">
+          <p className="eyebrow">Work</p>
+          <h1>Products I have built and shipped.</h1>
+          <p className="section-description">
+            My own product first, then client work across DeFi, trading and AI. Each case study
+            covers the problem, what I owned, the trade-offs and the outcome.
+          </p>
+        </div>
+      </section>
 
-        <Section className="!pt-12 md:!pt-16">
-          {resumeData.featuredProjects.length > 0 ? (
-            <ProjectGrid projects={resumeData.featuredProjects} />
-          ) : (
-            <div className="py-8 text-[var(--muted)]">
-              Case-study highlights are currently being refreshed.
+      <section className="section shell" aria-labelledby="flagship-title">
+        <p className="eyebrow">Current product</p>
+        <h2 id="flagship-title" className="section-title">
+          {luckyplan.name}
+        </h2>
+        <div className="card flagship">
+          <div>
+            <p className="feature-label">
+              {luckyplan.role} · {luckyplan.timeline}
+            </p>
+            <h3>{luckyplan.tagline}.</h3>
+            <p>{luckyplan.summary}</p>
+            <ul className="chips" role="list">
+              {luckyplan.stack.map((item) => (
+                <li className="chip" key={item}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="actions">
+              <Link className="button button-primary" href="/projects/luckyplan">
+                Read the case study <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <a className="button button-outline" href={luckyplan.url} target="_blank" rel="noreferrer">
+                Visit luckyplans.xyz <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
-          )}
-        </Section>
-      </main>
-      <footer className="border-t border-[var(--line)]">
-        <Footer />
-      </footer>
-    </Layout>
+          </div>
+          <PlatformPreview />
+        </div>
+      </section>
+
+      <section className="band section" aria-labelledby="client-title">
+        <div className="shell">
+          <p className="eyebrow">Client work</p>
+          <h2 id="client-title" className="section-title">
+            Case studies.
+          </h2>
+          <ul className="work-grid" role="list">
+            {caseStudies.map((study) => (
+              <WorkCard key={study.slug} study={study} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="archive" className="section shell" aria-labelledby="archive-title">
+        <p className="eyebrow">Archive</p>
+        <h2 id="archive-title" className="section-title">
+          Everything, by year.
+        </h2>
+        <div className="card table-wrap">
+          <table className="data-table">
+            <caption className="sr-only">Project archive</caption>
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Project</th>
+                <th scope="col">Role</th>
+                <th scope="col">Stack</th>
+                <th scope="col">Status</th>
+                <th scope="col">Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {archive.map((row) => {
+                const external = row.href.startsWith("http");
+                return (
+                  <tr key={row.title}>
+                    <td className="tnum">{row.year}</td>
+                    <td>
+                      <strong>{row.title}</strong>
+                      <br />
+                      {row.kind}
+                    </td>
+                    <td>{row.role}</td>
+                    <td>{row.stack.join(", ")}</td>
+                    <td>{row.status}</td>
+                    <td>
+                      {external ? (
+                        <a className="text-link" href={row.href} target="_blank" rel="noreferrer">
+                          {row.linkLabel} <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link className="text-link" href={row.href}>
+                          {row.linkLabel} <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </Page>
   );
 }
