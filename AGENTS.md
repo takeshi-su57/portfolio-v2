@@ -52,13 +52,13 @@ Operational note for Codex:
 
 ## Repo Map
 
-- `pages/`: route-level pages
-- `components/`: reusable UI components
-- `styles/`: global and shared styling
-- `public/`: static assets (images, icons, files)
-- `app/`: app-level modules/features used by the site
-- `data/`: portfolio content and structured data
-- `helpers/`, `lib/`, `context/`, `config/`, `types/`: support modules and shared typing/config
+- `app/`: routes (App Router): home, `/projects`, `/projects/luckyplan`, `/projects/[slug]`, `/blogs`, `/blogs/[slug]`
+- `components/`: page shell, contact dialog, LuckyPlan blocks, lists
+- `data/`: profile, experience, LuckyPlan facts, client case studies
+- `content/blog/`: one markdown file per blog chapter (frontmatter + body)
+- `lib/`: blog loader and markdown renderer
+- `styles/global.css`: design tokens and component classes, shared with the LuckyPlan landing page and web app
+- `public/`: static assets (images, fonts, resume)
 
 ## Non-Negotiable Rules
 

@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <polygon
-    points="32,8 49,18 49,38 32,48 15,38 15,18"
-    fill="none"
-    stroke="#64f4ac"
-    stroke-width="2.6"
-    stroke-linejoin="round"
-  />
-
-  <image href="/icons/ethereum-original.svg" x="19" y="13" width="26" height="26" />
-  <image href="/icons/python-original.svg" x="14" y="42" width="16" height="16" />
-  <image href="/icons/nodejs-original.svg" x="34" y="42" width="16" height="16" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#087A50"/><path d="M8 11h13v4h-4.300L14 29h-4.400l2.700-14H7.200Z" fill="#fff"/><path d="M23 11h10l-.8 4h-6l-.5 2.600h5.800L29.300 29H19l.8-4h6.300l.5-2.700h-5.900Z" fill="#fff"/><path d="M27 31h6l-3 3h-4Z" fill="#F59B24"/></svg>

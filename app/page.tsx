@@ -1,321 +1,246 @@
-import {
-  ArchivePreview,
-  BestFitPills,
-  ContactCtaButton,
-  Contact,
-  EditorialHeading,
-  Footer,
-  Layout,
-  ProjectGrid,
-  RevealWrapper,
-  Section,
-} from "@/components";
-import { resumeData } from "@/data/resume";
-import { getFounderJourneyBlogs } from "@/lib/founderJourneyBlogs";
-import { getGithubProfile } from "@/lib/github";
-import Image from "next/image";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import Link from "next/link";
+import { ContactButton } from "@/components/Contact";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { PostList, WorkCard } from "@/components/Lists";
+import { FeatureGrid } from "@/components/LuckyPlanBlocks";
+import { Page } from "@/components/Page";
+import { PlatformPreview } from "@/components/PlatformPreview";
+import { luckyplan } from "@/data/luckyplan";
+import { experience, headlineStats, profile, stackGroups } from "@/data/site";
+import { caseStudies } from "@/data/work";
+import { getPosts } from "@/lib/blog";
+
+const practices = [
+  {
+    title: "Write the spec before the code",
+    body: "Each change starts as a short written design with the decisions and the risks. Agents and people work from the same document.",
+  },
+  {
+    title: "Give agents scope, not trust",
+    body: "Coding and research agents get scoped access, a written protocol and a sandbox. Their work arrives as a pull request with evidence.",
+  },
+  {
+    title: "Verify in a sandbox, then release",
+    body: "Changes are exercised against throwaway databases and side instances before they reach the live system.",
+  },
+  {
+    title: "Make the system explain itself",
+    body: "Structured events, health goals and alerts mean a problem is reported by the system before a user finds it.",
+  },
+];
 
 export default async function HomePage() {
-  const githubProfile = await getGithubProfile(resumeData.githubUsername);
-  const avatarUrl = githubProfile?.avatar_url ?? "/images/avatar/avatar.png";
-  const blogPreview = (await getFounderJourneyBlogs()).slice(0, 3);
-  const ctaClassName =
-    "inline-flex items-center rounded-sm border border-[var(--line)] px-4 py-2 text-[13px] text-[var(--text)] transition-colors hover:bg-[var(--line)]";
-  const bestFitItems = resumeData.serviceAreas.map((area) => ({
-    label: area.title,
-  }));
-  const archivePreviewItems = resumeData.projectArchive.map((item) => ({
-    title: item.title,
-    description: item.summary,
-    href: item.caseStudyPath ?? item.projectUrl,
-    dateLabel: item.year,
-  }));
+  const posts = await getPosts();
+  const latestPosts = posts.slice(-3).reverse();
 
   return (
-    <Layout activePage="home" avatarUrl={avatarUrl}>
-      <main className="bg-[var(--surface)] text-[var(--text)]">
-        <Section className="border-t-0 !pb-8 !pt-10 md:!pb-9 md:!pt-12">
-          <RevealWrapper>
-            <EditorialHeading as="h1" eyebrow="Position" title={resumeData.role} />
-            <div className="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,190px)_minmax(0,1fr)] lg:gap-8">
-              <figure className="mx-auto w-full max-w-[190px] lg:mx-0">
-                <div className="relative aspect-[3/4] w-full overflow-hidden border border-[var(--line)] bg-white">
-                  <Image
-                    src={avatarUrl}
-                    alt={`${resumeData.fullName} profile photo`}
-                    fill
-                    sizes="(max-width: 768px) 190px, 190px"
-                    className="object-cover object-center grayscale-[24%] opacity-85"
-                  />
-                </div>
-              </figure>
-              <div className="max-w-3xl">
-                <p className="max-w-[62ch] text-[15px] leading-8 text-[var(--muted)]">
-                  Hi, I&apos;m {resumeData.fullName}.
-                </p>
-                <p className="mt-4 max-w-[62ch] text-[15px] leading-8 text-[var(--muted)]">
-                  {resumeData.introTagline}
-                </p>
-                <p className="mt-4 max-w-[62ch] text-[15px] leading-8 text-[var(--muted)]">
-                  {resumeData.profileSummary}
-                </p>
-                <blockquote className="mt-4 max-w-[62ch] border-l-2 border-[var(--line)] pl-4 text-[15px] leading-8 text-[var(--text)]">
-                  {resumeData.favoriteQuote}
-                </blockquote>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href="#projects" className={ctaClassName}>
-                    View Projects
-                  </a>
-                  <a
-                    href="/CV/resume.pdf"
-                    target="_blank"
-                    rel="noreferrer"
-                    className={ctaClassName}
-                  >
-                    Download Resume
-                  </a>
-                  <ContactCtaButton className={ctaClassName} />
-                </div>
-              </div>
-            </div>
-          </RevealWrapper>
-        </Section>
-
-        <Section id="about-2" className="!py-6 md:!py-7">
-          <RevealWrapper delayMs={40}>
-            <EditorialHeading
-              as="h2"
-              eyebrow="Snapshot"
-              title="Delivery Snapshot"
-              description="Fast trust signals for founders who need production delivery, not just implementation."
-            />
-            <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {resumeData.deliverySnapshot.map((item) => (
-                <li
-                  key={`${item.value}-${item.label}`}
-                  className="list-none border border-[var(--line)] bg-[var(--surface)] p-4"
-                >
-                  <p className="text-[20px] font-semibold text-[var(--text)]">
-                    {item.value}
-                  </p>
-                  <p className="mt-2 text-[14px] leading-7 text-[var(--muted)]">
-                    {item.label}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </RevealWrapper>
-        </Section>
-
-        <Section id="best-fit" className="!py-6 md:!py-7">
-          <RevealWrapper delayMs={50}>
-            <EditorialHeading
-              as="h2"
-              eyebrow="Best Fit"
-              title="Where I Add The Most Value"
-              description="Delivery scopes where I can contribute quickly, reduce product risk, and own outcomes."
-            />
-            <BestFitPills items={bestFitItems} className="mt-6" />
-          </RevealWrapper>
-        </Section>
-
-        <Section id="projects" className="!pt-12 md:!pt-16">
-          <RevealWrapper delayMs={60}>
-            <EditorialHeading
-              eyebrow="Selected Work"
-              title="Featured Projects"
-              description="Founder-relevant case studies where product pressure, technical complexity, and delivery ownership all mattered."
-            />
-            <div className="mt-8">
-              <ProjectGrid projects={resumeData.featuredProjects} limit={3} />
-            </div>
-          </RevealWrapper>
-        </Section>
-
-        <Section id="founder-proof" className="!pt-12">
-          <RevealWrapper delayMs={70}>
-            <EditorialHeading
-              as="h2"
-              eyebrow={resumeData.founderProof.eyebrow}
-              title={resumeData.founderProof.title}
-              description={resumeData.founderProof.description}
-            />
-            <ul className="mt-6 grid gap-3 md:grid-cols-3">
-              {resumeData.founderProof.bullets.map((bullet) => (
-                <li
-                  key={bullet}
-                  className="list-none border border-[var(--line)] bg-[var(--surface)] p-4"
-                >
-                  <p className="text-[14px] leading-7 text-[var(--muted)]">{bullet}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {resumeData.founderProof.links.map((link) => (
-                <Link key={link.href} href={link.href} className={ctaClassName}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </RevealWrapper>
-        </Section>
-
-        <Section id="about-3" className="!pt-12">
-          <RevealWrapper delayMs={80}>
-            <EditorialHeading
-              as="h2"
-              eyebrow="Ownership"
-              title="What I Can Own End-to-End"
-              description="Delivery areas I lead from architecture and implementation through production reliability."
-            />
-            <ul className="mt-6 grid gap-3 md:grid-cols-2">
-              {resumeData.ownershipAreas.map((area) => (
-                <li
-                  key={area.title}
-                  className="list-none border border-[var(--line)] bg-[var(--surface)] p-4"
-                >
-                  <p className="text-[15px] font-semibold text-[var(--text)]">
-                    {area.title}
-                  </p>
-                  <p className="mt-2 text-[14px] leading-7 text-[var(--muted)]">
-                    {area.description}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </RevealWrapper>
-        </Section>
-
-        <Section id="about-5" className="!pt-12">
-          <RevealWrapper delayMs={90}>
-            <EditorialHeading
-              as="h2"
-              eyebrow="Stack"
-              title="Technical Stack"
-              description="Grouped by delivery layer for fast role and project-fit review."
-            />
-            <ul className="mt-6 grid gap-3 md:grid-cols-2">
-              {resumeData.technicalStackGroups.map((group) => (
-                <li
-                  key={group.group}
-                  className="list-none border border-[var(--line)] bg-[var(--surface)] p-4"
-                >
-                  <p className="text-[15px] font-semibold text-[var(--text)]">
-                    {group.group}
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <li
-                        key={`${group.group}-${item}`}
-                        className="list-none border border-[var(--line)] px-2 py-1 text-[12px] text-[var(--muted)]"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </RevealWrapper>
-        </Section>
-
-        <Section id="notes-preview" className="!pt-12">
-          <RevealWrapper delayMs={100}>
-            <EditorialHeading
-              as="h2"
-              eyebrow="Blogs"
-              title="Founder Journey Preview"
-              description="Selected LuckyPlans chapters that show how I test assumptions, debug product risk, and adapt when production reality disagrees with the plan."
-            />
-            <div className="mt-6 grid gap-3 md:grid-cols-3">
-              {blogPreview.map((blog) => (
-                <article
-                  key={blog.slug}
-                  className="border border-[var(--line)] bg-[var(--surface)] p-4"
-                >
-                  <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
-                    {blog.eyebrow}
-                  </p>
-                  <h3 className="mt-2 text-[16px] font-semibold text-[var(--text)]">
-                    {blog.title}
-                  </h3>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">
-                    {blog.chapterLabel}
-                  </p>
-                  <p className="mt-2 text-[13px] leading-7 text-[var(--muted)]">
-                    {blog.excerpt}
-                  </p>
-                </article>
-              ))}
-            </div>
-            <div className="mt-5">
-              <Link href="/blogs" className={ctaClassName}>
-                View All Blogs
+    <Page active="home">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="shell hero-layout">
+          <div>
+            <p className="eyebrow pill">
+              <span className="status-dot" aria-hidden="true" /> Founder-engineer · Web3 and AI systems
+            </p>
+            <h1 id="hero-title">
+              I build trading research systems <span>end to end.</span>
+            </h1>
+            <p className="hero-description">
+              I&apos;m {profile.fullName}, a senior full-stack engineer with eight years in
+              production. Today I build {luckyplan.name}: on-chain indexers, a trade-replay
+              simulation engine, a distributed compute fleet, and research tools for AI agents.
+            </p>
+            <div className="actions">
+              <Link className="button button-primary" href="/projects/luckyplan">
+                See LuckyPlan <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link className="button button-outline" href="/projects">
+                Selected work
               </Link>
             </div>
-          </RevealWrapper>
-        </Section>
-
-        <Section id="archive-preview" className="!pt-12">
-          <RevealWrapper delayMs={110}>
-            <EditorialHeading
-              as="h2"
-              eyebrow="Archive"
-              title="Archive Preview"
-              description="More projects and delivery contexts beyond the featured set."
-            />
-            <ArchivePreview items={archivePreviewItems} className="mt-6" maxItems={3} />
-            <div className="mt-5">
-              <Link href="/archive" className={ctaClassName}>
-                Open Full Archive
-              </Link>
+            <div className="hero-meta">
+              <a href={profile.socials.github} target="_blank" rel="noreferrer">
+                <GitHubIcon size={16} /> GitHub
+              </a>
+              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">
+                <LinkedInIcon size={15} /> LinkedIn
+              </a>
+              <a href={profile.resumePath} target="_blank" rel="noreferrer">
+                <FileText size={16} aria-hidden="true" /> Resume
+              </a>
             </div>
-          </RevealWrapper>
-        </Section>
+          </div>
+          <PlatformPreview />
+        </div>
+      </section>
 
-        <Section id="about-4" className="!pt-12">
-          <RevealWrapper delayMs={120}>
-            <EditorialHeading
-              as="h2"
-              eyebrow="Timeline"
-              title="Experience Highlights"
-              description="Selected delivery history with scope, outcomes, and stack coverage."
-            />
-            <ol className="mt-8 border-l border-[var(--line)]">
-              {resumeData.employmentHistory.map((item) => (
-                <li
-                  key={`${item.company}-${item.period}`}
-                  className="relative pb-10 pl-6 sm:pl-8"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[5px] top-[10px] h-[10px] w-[10px] rounded-full bg-[var(--accent)]"
-                  />
-                  <article className="border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6">
-                    <h3 className="text-[18px] font-semibold leading-7 text-[var(--text)]">
-                      {item.title}{" "}
-                      <span className="text-[var(--muted)]">at {item.company}</span>
-                    </h3>
-                    <p className="mt-2 text-[13px] text-[var(--muted)]">{item.period}</p>
-                    <ul className="mt-4 list-disc space-y-2 pl-5 text-[14px] leading-7 text-[var(--text)]">
-                      {item.highlights.map((highlight) => (
-                        <li key={highlight}>{highlight}</li>
-                      ))}
-                    </ul>
-                  </article>
+      <section className="band" aria-label="Key figures">
+        <dl className="shell stats">
+          {headlineStats.map((stat) => (
+            <div key={stat.label}>
+              <dd>{stat.value}</dd>
+              <dt>{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="luckyplan" className="section shell" aria-labelledby="luckyplan-title">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Current work · {luckyplan.name}</p>
+            <h2 id="luckyplan-title" className="section-title">
+              A research platform for perpetual-DEX trading.
+            </h2>
+          </div>
+          <p className="section-description">{luckyplan.summary}</p>
+        </div>
+        <FeatureGrid />
+        <div className="note-row">
+          <p>
+            Paper trading only. {luckyplan.name} sends no live orders and holds no venue
+            credentials.
+          </p>
+          <div className="actions">
+            <Link className="text-link" href="/projects/luckyplan">
+              Read the case study <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <a className="text-link" href={luckyplan.url} target="_blank" rel="noreferrer">
+              luckyplans.xyz <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="band-tint section" aria-labelledby="practice-title">
+        <div className="shell split">
+          <div>
+            <p className="eyebrow">How I work</p>
+            <h2 id="practice-title" className="section-title">
+              One engineer, run like a team.
+            </h2>
+            <p className="section-description">
+              {luckyplan.name} is built by one person working with coding and research agents. In
+              the eleven days to December 5, 2026, 115 backend pull requests were merged. That
+              pace only holds with discipline around specifications, verification
+              and operations.
+            </p>
+          </div>
+          <div className="card panel">
+            <h3 className="panel-title">The working loop</h3>
+            <p className="panel-subtitle">The same four habits on every change.</p>
+            <ol className="steps" role="list">
+              {practices.map(({ title, body }, index) => (
+                <li key={title}>
+                  <span className="step-number" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h4>{title}</h4>
+                    <p>{body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
-          </RevealWrapper>
-        </Section>
-      </main>
-      <div className="border-t border-[var(--line)]">
-        <Contact />
-      </div>
-      <div className="border-t border-[var(--line)]">
-        <Footer />
-      </div>
-    </Layout>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="section shell" aria-labelledby="work-title">
+        <div className="section-head-link">
+          <div>
+            <p className="eyebrow">Client work</p>
+            <h2 id="work-title" className="section-title">
+              Shipped for other teams.
+            </h2>
+            <p className="section-description">
+              Before and alongside {luckyplan.name}: DeFi and trading products where wallet
+              reliability, chain data and launch dates all mattered.
+            </p>
+          </div>
+          <Link className="text-link" href="/projects">
+            All work and archive <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="work-grid" role="list">
+          {caseStudies.map((study) => (
+            <WorkCard key={study.slug} study={study} />
+          ))}
+        </ul>
+      </section>
+
+      <section className="band section" aria-labelledby="writing-title">
+        <div className="shell">
+          <div className="section-head-link">
+            <div>
+              <p className="eyebrow">Writing</p>
+              <h2 id="writing-title" className="section-title">
+                Building LuckyPlan, in {posts.length} chapters.
+              </h2>
+              <p className="section-description">
+                An engineer&apos;s account of two years: the first leaderboard, a backtest that
+                looked too good, real money lost, a reset, and the platform that came after.
+              </p>
+            </div>
+            <Link className="text-link" href="/blogs">
+              Read the series <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <PostList posts={latestPosts} />
+        </div>
+      </section>
+
+      <section id="experience" className="section shell" aria-labelledby="experience-title">
+        <p className="eyebrow">Experience</p>
+        <h2 id="experience-title" className="section-title">
+          Eight years, frontend to infrastructure.
+        </h2>
+        <ol className="timeline" role="list">
+          {experience.map((item) => (
+            <li key={`${item.company}-${item.period}`}>
+              <p className="timeline-period">{item.period}</p>
+              <div>
+                <h3>
+                  {item.title} <span>· {item.company}</span>
+                </h3>
+                <ul>
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="band-tint section-tight" aria-labelledby="stack-title">
+        <div className="shell">
+          <div className="section-head-link">
+            <div>
+              <p className="eyebrow">Stack</p>
+              <h2 id="stack-title" className="section-title">
+                Tools I use in production.
+              </h2>
+            </div>
+            <ContactButton className="button button-outline">Ask about a project</ContactButton>
+          </div>
+          <div className="stack-grid">
+            {stackGroups.map(({ group, items }) => (
+              <div className="card" key={group}>
+                <h3>{group}</h3>
+                <ul className="chips" role="list">
+                  {items.map((item) => (
+                    <li className="chip" key={item}>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </Page>
   );
 }
