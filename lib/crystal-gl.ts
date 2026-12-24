@@ -20,6 +20,8 @@ export interface Frame {
   /** Distance the particles have drifted: down is negative, up is positive. */
   drift: number;
   heat: number;
+  /** 1 when the world has just changed, falling back to 0. */
+  burst: number;
   pointerX: number;
   pointerY: number;
   scroll: number;
@@ -60,16 +62,19 @@ void main(){
   float rim = pow(1.-facing,2.2);
   float light = clamp(dot(n,normalize(vec3(-.45,.75,.5))),0.,1.);
   float glint = pow(light,18.);
+  /* A band of light runs up the faces, and inner cracks catch it. */
+  float sweep = pow(.5+.5*sin(vLocal.y*2.6-time*1.1+n.x*2.),22.);
+  float crack = 1.-smoothstep(0.,.07,abs(sin(vLocal.x*5.+vLocal.y*3.2)*cos(vLocal.z*6.-vLocal.y*2.)));
   float bounce = .5+.5*sin(n.x*5.+n.y*7.+time*.25);
 
   vec3 ice = mix(vec3(.30,.66,.52),vec3(.98,1.,1.),clamp(light*.8+bounce*.35+vLocal.y*.12,0.,1.));
-  ice = mix(ice,vec3(.16,.55,.41),rim*.4)+glint*.8;
-  float iceAlpha = gl_FrontFacing ? .50+rim*.35+glint*.4 : .30;
+  ice = mix(ice,vec3(.16,.55,.41),rim*.4)+glint*.8+sweep*.55+crack*.16;
+  float iceAlpha = gl_FrontFacing ? .50+rim*.35+glint*.4+sweep*.3 : .34;
 
   float vein = 1.-smoothstep(0.,.32,abs(wave(vLocal)));
   vec3 fire = mix(vec3(.10,.03,.015),vec3(.30,.08,.02),light);
   fire = mix(fire,vec3(1.,.42,.04),vein*(.65+.35*sin(time*1.7+vLocal.y*3.)));
-  fire += vec3(1.,.55,.15)*(rim*.55+glint*.5);
+  fire += vec3(1.,.55,.15)*(rim*.7+glint*.5+sweep*.45);
   float fireAlpha = gl_FrontFacing ? .94 : .6;
 
   /* Heat climbs the crystal from its foot, with a bright melting edge. */
@@ -170,7 +175,7 @@ function program(gl: WebGLRenderingContext, vertex: string, fragment: string) {
 }
 
 /* Returns null where WebGL is missing; the page then keeps its still artwork. */
-export function createCrystalScene(canvas: HTMLCanvasElement, crystals: Crystal[], particles: number) {
+export function createCrystalScene(canvas: HTMLCanvasElement, crystals: Crystal[], phone: Crystal[], particles: number) {
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true });
   if (!gl) return null;
   const solid = program(gl, CRYSTAL_VERTEX, CRYSTAL_FRAGMENT);
@@ -210,10 +215,13 @@ export function createCrystalScene(canvas: HTMLCanvasElement, crystals: Crystal[
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
       gl.viewport(0, 0, canvas.width, canvas.height);
     },
-    draw({ time, drift, heat, pointerX, pointerY, scroll }: Frame) {
+    draw({ time, drift, heat, burst, pointerX, pointerY, scroll }: Frame) {
       const width = canvas.width / ratio;
       const height = canvas.height / ratio;
-      const unit = Math.min(width, height, 900);
+      /* Up to 47rem the page is one column, as in global.css. Above that the
+         gutters close faster than the window, and so do the crystals. */
+      const single = width <= 752;
+      const unit = single ? Math.min(width, 480) : Math.min((width - 400) * 0.865, height, 900);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
@@ -226,20 +234,17 @@ export function createCrystalScene(canvas: HTMLCanvasElement, crystals: Crystal[
       gl.uniform1f(u.heat, heat);
       gl.uniform1f(u.time, time);
       gl.enable(gl.CULL_FACE);
-      crystals.forEach((crystal, index) => {
-        /* On a phone the text fills the width: keep to the edges. */
-        const narrow = width < 760;
-        if (narrow && crystal.x > 0.15 && crystal.x < 0.85) return;
-        const bob = Math.sin(time * 0.6 + index * 1.9) * 9;
-        const x = (crystal.x + (narrow ? Math.sign(crystal.x - 0.5) * 0.06 : 0)) * width - pointerX * 26 * crystal.depth;
-        const y = crystal.y * height - pointerY * 18 * crystal.depth + bob + scroll * 0.35 * crystal.depth;
-        const size = crystal.size * unit;
+      (single ? phone : crystals).forEach((crystal, index) => {
+        const bob = Math.sin(time * 0.6 + index * 1.9) * 16;
+        const x = crystal.x * width - pointerX * 44 * crystal.depth;
+        const y = crystal.y * height - pointerY * 30 * crystal.depth + bob - scroll * 0.32 * (crystal.depth - 0.6);
+        const size = crystal.size * unit * (1 + burst * 0.22);
         gl.uniform2f(u.center, (x / width) * 2 - 1, 1 - (y / height) * 2);
         gl.uniform2f(u.scale, (size / width) * 2, (size / height) * 2);
         gl.uniform3f(
           u.angles,
-          0.28 + Math.sin(time * 0.3 + index) * 0.16 - pointerY * 0.2,
-          index * 1.3 + time * crystal.spin + pointerX * 0.5,
+          0.28 + Math.sin(time * 0.4 + index) * 0.26 - pointerY * 0.3 + scroll * 0.0012,
+          index * 1.3 + time * crystal.spin + pointerX * 0.7 + scroll * 0.006 * Math.sign(crystal.spin) + burst * 1.4,
           crystal.tilt,
         );
         /* A crystal is convex: its far faces, then its near ones, need no depth buffer. */

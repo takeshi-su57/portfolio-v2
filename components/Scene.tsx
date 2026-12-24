@@ -6,26 +6,40 @@ import { type Crystal, createCrystalScene } from "@/lib/crystal-gl";
 /* The hero preview sends this when its stage changes: the ice scene heats up. */
 export const STAGE_EVENT = "stage-heat";
 
-const layouts: Record<"hero" | "gate" | "embers", { crystals: Crystal[]; particles: number }> = {
+const layouts: Record<"hero" | "gate" | "embers", { crystals: Crystal[]; phone: Crystal[]; particles: number }> = {
   hero: {
     crystals: [
-      { x: 0.955, y: 0.2, size: 0.25, depth: 0.7, spin: 0.16, tilt: -0.42 },
-      { x: 0.5, y: 0.15, size: 0.1, depth: 1.2, spin: -0.3, tilt: 0.5 },
-      { x: 0.03, y: 0.88, size: 0.2, depth: 0.8, spin: -0.18, tilt: 0.55 },
-      { x: 0.47, y: 0.9, size: 0.12, depth: 1.5, spin: 0.26, tilt: -0.7 },
-      { x: 0.975, y: 0.8, size: 0.13, depth: 1.3, spin: -0.22, tilt: 0.35 },
+      /* Far to near: later crystals are drawn over earlier ones. */
+      { x: 0.3, y: 0.09, size: 0.065, depth: 0.4, spin: 0.5, tilt: -0.8 },
+      { x: 0.72, y: 0.06, size: 0.08, depth: 0.5, spin: -0.45, tilt: 0.9 },
+      { x: 0.3, y: 0.95, size: 0.08, depth: 0.6, spin: 0.42, tilt: 0.7 },
+      { x: 0.95, y: 0.2, size: 0.36, depth: 0.9, spin: 0.3, tilt: -0.42 },
+      { x: 0.49, y: 0.12, size: 0.15, depth: 1.5, spin: -0.5, tilt: 0.5 },
+      { x: 0.02, y: 0.9, size: 0.29, depth: 1.1, spin: -0.32, tilt: 0.55 },
+      { x: 0.975, y: 0.84, size: 0.21, depth: 1.7, spin: -0.4, tilt: 0.35 },
+      { x: 0.475, y: 0.92, size: 0.17, depth: 0.4, spin: 0.46, tilt: -0.7 },
     ],
-    particles: 90,
+    /* One column of text: crystals sit only where no line reaches. */
+    phone: [
+      { x: 0.9, y: 0.18, size: 0.15, depth: 0.6, spin: 0.4, tilt: -0.42 },
+      { x: 0.89, y: 0.44, size: 0.1, depth: 0.6, spin: -0.5, tilt: 0.5 },
+      { x: 0.04, y: 0.985, size: 0.2, depth: 0.6, spin: -0.32, tilt: 0.55 },
+    ],
+    particles: 170,
   },
   gate: {
     crystals: [
-      { x: 0.03, y: 0.24, size: 0.13, depth: 0.7, spin: 0.2, tilt: 0.5 },
-      { x: 0.36, y: 0.79, size: 0.16, depth: 1.1, spin: -0.18, tilt: -0.5 },
-      { x: 0.975, y: 0.55, size: 0.15, depth: 0.9, spin: 0.16, tilt: 0.3 },
+      { x: 0.012, y: 0.24, size: 0.19, depth: 0.9, spin: 0.34, tilt: 0.5 },
+      { x: 0.36, y: 0.79, size: 0.22, depth: 1.5, spin: -0.36, tilt: -0.5 },
+      { x: 0.975, y: 0.55, size: 0.24, depth: 1.2, spin: 0.3, tilt: 0.3 },
     ],
-    particles: 110,
+    phone: [
+      { x: -0.03, y: 0.24, size: 0.19, depth: 0.9, spin: 0.34, tilt: 0.5 },
+      { x: 1.035, y: 0.55, size: 0.24, depth: 1.2, spin: 0.3, tilt: 0.3 },
+    ],
+    particles: 180,
   },
-  embers: { crystals: [], particles: 80 },
+  embers: { crystals: [], phone: [], particles: 140 },
 };
 
 export function Scene({ layout }: { layout: keyof typeof layouts }) {
@@ -34,8 +48,8 @@ export function Scene({ layout }: { layout: keyof typeof layouts }) {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const { crystals, particles } = layouts[layout];
-    const scene = createCrystalScene(canvas, crystals, particles);
+    const { crystals, phone, particles } = layouts[layout];
+    const scene = createCrystalScene(canvas, crystals, phone, particles);
     if (!scene) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,21 +57,26 @@ export function Scene({ layout }: { layout: keyof typeof layouts }) {
     let heat = target;
     let time = 4;
     let drift = 0;
+    let burst = 0;
     let visible = false;
     let frame = 0;
     let last = 0;
     const pointer = { x: 0, y: 0, toX: 0, toY: 0 };
 
     const paint = () => {
-      const scroll = still.matches ? 0 : -canvas.getBoundingClientRect().top;
-      scene.draw({ time, drift, heat, pointerX: pointer.x, pointerY: pointer.y, scroll: layout === "hero" ? scroll : 0 });
+      const box = canvas.getBoundingClientRect();
+      /* The hero counts from its resting place, the others from mid window. */
+      const passed = layout === "hero" ? -box.top : (window.innerHeight - box.height) / 2 - box.top;
+      const scroll = still.matches ? 0 : passed;
+      scene.draw({ time, drift, heat, burst, pointerX: pointer.x, pointerY: pointer.y, scroll });
     };
     const tick = (now: number) => {
       const step = Math.min((now - last) / 1000, 0.05);
       last = now;
       time += step;
+      burst *= Math.exp(-step * 2.2);
       heat += Math.sign(target - heat) * Math.min(Math.abs(target - heat), step * 0.9);
-      drift += step * (heat * 0.14 - (1 - heat) * 0.035);
+      drift += step * (heat * 0.17 - (1 - heat) * 0.055 + burst * 0.5 * (target ? 1 : -1));
       pointer.x += (pointer.toX - pointer.x) * step * 4;
       pointer.y += (pointer.toY - pointer.y) * step * 4;
       paint();
@@ -82,7 +101,9 @@ export function Scene({ layout }: { layout: keyof typeof layouts }) {
     };
     const onStage = (event: Event) => {
       if (layout !== "hero") return;
-      target = (event as CustomEvent<boolean>).detail ? 1 : 0;
+      const next = (event as CustomEvent<boolean>).detail ? 1 : 0;
+      if (next !== target && !still.matches) burst = 1;
+      target = next;
       if (still.matches) sync();
     };
     const onLost = () => {

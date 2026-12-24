@@ -2507,7 +2507,7 @@ body:has(.prose)::after {
     .duo,
     .worlds,
     .architecture {
-      perspective: 1300px;
+      perspective: 1000px;
     }
 
     .feature-grid > *,
@@ -2523,21 +2523,47 @@ body:has(.prose)::after {
     .section .section-title {
       animation: stand linear backwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 16rem;
+      animation-range: entry 0% entry 23rem;
     }
 
     .timeline > li,
     .section .section-title {
-      animation-name: rise;
+      animation-name: surge;
+      animation-range: entry 0% entry 17rem;
     }
 
-    :is(.feature-grid, .work-grid, .stack-grid) > :nth-child(3n + 2) {
-      animation-range: entry 2rem entry 19rem;
+    /* Outer columns swing in from their own side. */
+    :is(.feature-grid, .work-grid, .stack-grid) > :nth-child(3n + 1),
+    :is(.gate-grid, .duo, .worlds) > :nth-child(2n + 1) {
+      --axis: 1 0.75 0;
     }
 
     :is(.feature-grid, .work-grid, .stack-grid) > :nth-child(3n),
     :is(.gate-grid, .duo, .worlds) > :nth-child(2n) {
-      animation-range: entry 4rem entry 22rem;
+      --axis: 1 -0.75 0;
+    }
+
+    /* The hero falls back into the page as you leave it. */
+    .hero .hero-layout {
+      transform-origin: 50% 100%;
+      animation: recede linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .stats > div {
+      animation: surge linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 9rem;
+    }
+
+    :is(.feature-grid, .work-grid, .stack-grid) > :nth-child(3n + 2) {
+      animation-range: entry 2rem entry 26rem;
+    }
+
+    :is(.feature-grid, .work-grid, .stack-grid) > :nth-child(3n),
+    :is(.gate-grid, .duo, .worlds) > :nth-child(2n) {
+      animation-range: entry 4rem entry 29rem;
     }
   }
 }
@@ -2552,8 +2578,28 @@ body:has(.prose)::after {
 @keyframes stand {
   from {
     opacity: 0;
-    rotate: x -28deg;
-    translate: 0 3.5rem;
+    rotate: var(--axis, 1 0 0) -58deg;
+    translate: 0 7rem -12rem;
+  }
+
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+    translate: 0 4.5rem;
+    scale: 0.9;
+  }
+}
+
+@keyframes recede {
+  to {
+    opacity: 0.25;
+    scale: 0.86;
+    translate: 0 5rem;
   }
 }
 
