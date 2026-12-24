@@ -1,6 +1,7 @@
 import { ArrowUpRight, GitMerge, Gauge, KeyRound, ShieldCheck, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { GitHubIcon } from "@/components/icons";
+import { Scene } from "@/components/Scene";
 import { type GuardIcon, clients, guards } from "@/data/luckyplan";
 
 const guardIcons: Record<GuardIcon, LucideIcon> = {
@@ -14,6 +15,7 @@ const guardIcons: Record<GuardIcon, LucideIcon> = {
 export function Gate({ children }: { children?: ReactNode }) {
   return (
     <section className="fire fire-canvas section" data-world="fire" aria-labelledby="gate-title">
+      <Scene layout="gate" />
       <div className="shell split">
         <div>
           <p className="eyebrow">Evidence before capital</p>

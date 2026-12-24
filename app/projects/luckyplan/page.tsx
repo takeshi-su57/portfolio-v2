@@ -6,6 +6,7 @@ import { PostList } from "@/components/Lists";
 import { ClientApps, Gate, Worlds } from "@/components/IceAndFire";
 import { ArchitectureDiagram, FeatureGrid } from "@/components/LuckyPlanBlocks";
 import { Page } from "@/components/Page";
+import { Scene } from "@/components/Scene";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { decisions, luckyplan, milestones, scaleStats, techStack } from "@/data/luckyplan";
 import { getPosts } from "@/lib/blog";
@@ -23,6 +24,7 @@ export default async function LuckyPlanPage() {
   return (
     <Page active="luckyplan">
       <section className="hero" aria-labelledby="lp-title">
+        <Scene layout="hero" />
         <div className="shell hero-layout">
           <div>
             <Link className="crumb" href="/projects">

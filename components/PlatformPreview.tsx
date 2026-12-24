@@ -2,6 +2,7 @@
 
 import { LineChart } from "lucide-react";
 import { useState } from "react";
+import { STAGE_EVENT } from "@/components/Scene";
 
 const WIDTH = 560;
 const HEIGHT = 132;
@@ -105,6 +106,11 @@ export function PlatformPreview() {
   const stage = stages.find((item) => item.key === active) ?? stages[0];
   const onFire = stage.key === "live";
 
+  function pick(key: StageKey) {
+    setActive(key);
+    window.dispatchEvent(new CustomEvent(STAGE_EVENT, { detail: key === "live" }));
+  }
+
   return (
     <figure className="hero-visual" aria-label="The path from simulation to real money in LuckyPlan">
       <div className="stage-switch" role="group" aria-label="Choose a stage">
@@ -114,7 +120,7 @@ export function PlatformPreview() {
             type="button"
             className={key === "live" ? "stage-tile stage-tile-live" : "stage-tile"}
             aria-pressed={key === active}
-            onClick={() => setActive(key)}
+            onClick={() => pick(key)}
           >
             <strong>{name}</strong>
             <small>{hint}</small>
@@ -130,6 +136,8 @@ export function PlatformPreview() {
           <span className={onFire ? "tag tag-live" : "tag"}>Illustrative data</span>
         </div>
         <div className="window-body" aria-live="polite">
+          {/* Remounted per stage, so the figures and the chart play in again. */}
+          <div key={stage.key} className="stage-in">
           <p className="window-title">{stage.title}</p>
           <p className="window-subtitle">{stage.subtitle}</p>
           <dl className="metric-row">
@@ -160,6 +168,7 @@ export function PlatformPreview() {
                 />
               ))}
               <path
+                className="chart-fill"
                 d={`${line(stage.main)} L${x(stage.main.length - 1)} ${y(0)} L1 ${y(0)} Z`}
                 fill="url(#main-fill)"
               />
@@ -172,6 +181,8 @@ export function PlatformPreview() {
                 strokeLinejoin="round"
               />
               <path
+                className="chart-line"
+                pathLength={1}
                 d={line(stage.main)}
                 fill="none"
                 stroke="var(--gain)"
@@ -197,6 +208,7 @@ export function PlatformPreview() {
           <p className="window-subtitle" style={{ marginTop: "0.9rem" }}>
             {stage.note}
           </p>
+          </div>
         </div>
       </div>
     </figure>
