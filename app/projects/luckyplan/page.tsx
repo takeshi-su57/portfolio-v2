@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GitHubIcon } from "@/components/icons";
 import { PostList } from "@/components/Lists";
+import { ClientApps, Gate, Worlds } from "@/components/IceAndFire";
 import { ArchitectureDiagram, FeatureGrid } from "@/components/LuckyPlanBlocks";
 import { Page } from "@/components/Page";
 import { PlatformPreview } from "@/components/PlatformPreview";
@@ -12,7 +13,7 @@ import { getPosts } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "LuckyPlan case study",
   description:
-    "How LuckyPlan is built: on-chain indexers, a trade-replay simulation engine, a node fleet with a Go host, studies with verdicts, and MCP tools for research agents.",
+    "How LuckyPlan is built: trade history from six perpetual DEXs, a replay engine on a node fleet, a guarded path to real money, agent tools, and the ice and fire design system.",
 };
 
 export default async function LuckyPlanPage() {
@@ -31,7 +32,8 @@ export default async function LuckyPlanPage() {
               <span className="status-dot" aria-hidden="true" /> Current product · {luckyplan.timeline}
             </p>
             <h1 id="lp-title">
-              LuckyPlan: test trades <span>before you copy.</span>
+              LuckyPlan: <span style={{ whiteSpace: "nowrap" }}>proof before</span>{" "}
+              <span className="live-word">real money.</span>
             </h1>
             <p className="hero-description">{luckyplan.summary}</p>
             <div className="actions">
@@ -58,12 +60,12 @@ export default async function LuckyPlanPage() {
             <dt>Timeline</dt>
           </div>
           <div>
-            <dd style={{ fontSize: "1.25rem" }}>3 venues, 5 chains</dd>
-            <dt>Gains Network, GMX and Avantis</dt>
+            <dd style={{ fontSize: "1.25rem" }}>6 exchanges</dd>
+            <dt>EVM chains, Solana and Hyperliquid</dt>
           </div>
           <div>
-            <dd style={{ fontSize: "1.25rem" }}>Paper trading only</dd>
-            <dt>No live orders, no venue credentials</dt>
+            <dd style={{ fontSize: "1.25rem" }}>On paper today</dd>
+            <dt>Real money built, off by default</dt>
           </div>
         </dl>
       </section>
@@ -85,8 +87,8 @@ export default async function LuckyPlanPage() {
             </p>
             <p>
               I learned that with real money in 2025. <strong>LuckyPlan exists to answer the
-              question before any capital moves:</strong> under my fees, my limits and data the
-              strategy has never seen, would this have worked?
+              question before any capital moves:</strong> under my fees, my limits and the
+              prices I would really get, does this still work?
             </p>
           </div>
         </div>
@@ -103,15 +105,34 @@ export default async function LuckyPlanPage() {
             </div>
             <p className="section-description">
               Each part was built because the one before it exposed a gap: data needed replay,
-              replay needed compute, compute needed scheduling, and results needed a verdict that
-              could not be argued with.
+              replay needed compute, and a fleet with agents on it needed a way to explain itself.
             </p>
           </div>
           <FeatureGrid />
         </div>
       </section>
 
-      <section className="section shell" aria-labelledby="architecture-title">
+      <Gate />
+
+      <section className="section shell" aria-labelledby="design-title">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Design system</p>
+            <h2 id="design-title" className="section-title">
+              Ice and fire, one set of components.
+            </h2>
+          </div>
+          <p className="section-description">
+            I wanted a person to feel the difference between a test and real money before reading a
+            word. So temperature carries that meaning, and nothing else changes: same layout, same
+            components, same words. This site follows the same rule.
+          </p>
+        </div>
+        <Worlds />
+      </section>
+
+      <section className="band section" aria-labelledby="architecture-title">
+        <div className="shell">
         <div className="section-head">
           <div>
             <p className="eyebrow">Architecture</p>
@@ -120,12 +141,21 @@ export default async function LuckyPlanPage() {
             </h2>
           </div>
           <p className="section-description">
-            Backend services index trade events and store each trader&apos;s position history. One
-            API serves the web app and research agents, and a separate fleet runs simulations and
-            backtests in parallel.
+            Backend services turn trade events into each trader&apos;s position history. One API
+            serves every client, a separate fleet runs the simulations, and a separate vault holds
+            the keys.
           </p>
         </div>
         <ArchitectureDiagram />
+        </div>
+      </section>
+
+      <section className="section shell" aria-labelledby="clients-title">
+        <p className="eyebrow">Client apps · Public source</p>
+        <h2 id="clients-title" className="section-title">
+          Hands for the agents.
+        </h2>
+        <ClientApps />
       </section>
 
       <section className="band section" aria-labelledby="decisions-title">
@@ -154,8 +184,8 @@ export default async function LuckyPlanPage() {
               The size of the work.
             </h2>
             <p className="section-description">
-              Counted from the repositories in December 2026. The backend and web app are private;
-              the landing page and node release artifacts are public.
+              Counted from the repositories on December 24, 2026. The backend and web app are
+              private; the Chrome extension, desktop app and landing page are public.
             </p>
             <dl className="fact-list" style={{ marginTop: "1.5rem", fontSize: "0.88rem" }}>
               {techStack.map(([name, value]) => (

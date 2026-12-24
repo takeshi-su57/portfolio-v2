@@ -5,7 +5,7 @@ import {
   ChartNoAxesCombined,
   Cpu,
   Database,
-  FlaskConical,
+  KeyRound,
   MonitorSmartphone,
   Network,
   ScanSearch,
@@ -23,7 +23,7 @@ import {
 const featureIcons: Record<FeatureIcon, LucideIcon> = {
   scan: ScanSearch,
   replay: ChartNoAxesCombined,
-  flask: FlaskConical,
+  devices: MonitorSmartphone,
   cpu: Cpu,
   terminal: Terminal,
   activity: Activity,
@@ -60,7 +60,7 @@ export function FeatureGrid() {
 }
 
 const layerIcons: LucideIcon[] = [Blocks, Server, Network, MonitorSmartphone];
-const foundationIcons: LucideIcon[] = [Database, Cpu];
+const foundationIcons: LucideIcon[] = [Database, Cpu, KeyRound];
 
 function Items({ items }: { items: [string, string][] }) {
   return (

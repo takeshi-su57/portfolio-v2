@@ -21,7 +21,7 @@ npm run build
   `chapter`, `period`, `summary`). The file name minus its number is the URL slug.
 - `lib/blog.ts`, `lib/markdown.tsx`: blog loader and the small markdown renderer
 - `styles/global.css`: design tokens and component classes, shared with the LuckyPlan landing
-  page and web app (brand green `#087A50`, amber accent, Geist)
+  page and web app. Ice is the default world; `.fire` swaps token values for what is live
 
 The contact form sends through EmailJS when `NEXT_PUBLIC_EMAILJS_SERVICE_ID`,
 `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` are set, and falls back to

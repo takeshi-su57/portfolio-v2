@@ -62,7 +62,7 @@ Operational note for Codex:
 
 ## Non-Negotiable Rules
 
-1. Keep the existing visual language consistent unless the user explicitly asks for a redesign.
+1. Keep the ice and fire design language (see the comment at the top of `styles/global.css`): ice by default, `.fire` only for what is live, tokens only. Keep it consistent unless the user explicitly asks for a redesign.
 2. Preserve responsive behavior across mobile and desktop; new sections must be mobile-safe.
 3. Maintain accessibility basics:
    - semantic HTML where practical

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactButton } from "@/components/Contact";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { PostList, WorkCard } from "@/components/Lists";
+import { ClientApps, Gate } from "@/components/IceAndFire";
 import { FeatureGrid } from "@/components/LuckyPlanBlocks";
 import { Page } from "@/components/Page";
 import { PlatformPreview } from "@/components/PlatformPreview";
@@ -43,12 +44,13 @@ export default async function HomePage() {
               <span className="status-dot" aria-hidden="true" /> Founder-engineer · Web3 and AI systems
             </p>
             <h1 id="hero-title">
-              I build trading research systems <span>end to end.</span>
+              I build systems that earn the right to{" "}
+              <span className="live-word">go live.</span>
             </h1>
             <p className="hero-description">
               I&apos;m {profile.fullName}, a senior full-stack engineer with eight years in
-              production. Today I build {luckyplan.name}: on-chain indexers, a trade-replay
-              simulation engine, a distributed compute fleet, and research tools for AI agents.
+              production. Today I build {luckyplan.name}, where a trading plan is proven in
+              simulation, then on paper, before it can touch real money.
             </p>
             <div className="actions">
               <Link className="button button-primary" href="/projects/luckyplan">
@@ -90,7 +92,7 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow">Current work · {luckyplan.name}</p>
             <h2 id="luckyplan-title" className="section-title">
-              A research platform for perpetual-DEX trading.
+              Proof first, then real money.
             </h2>
           </div>
           <p className="section-description">{luckyplan.summary}</p>
@@ -98,8 +100,8 @@ export default async function HomePage() {
         <FeatureGrid />
         <div className="note-row">
           <p>
-            Paper trading only. {luckyplan.name} sends no live orders and holds no venue
-            credentials.
+            {luckyplan.name} runs on paper today. Real-money trading is built and stays off by
+            default.
           </p>
           <div className="actions">
             <Link className="text-link" href="/projects/luckyplan">
@@ -112,6 +114,20 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <Gate />
+
+      <section className="section shell" aria-labelledby="clients-title">
+        <p className="eyebrow">New in December 2026 · Public source</p>
+        <h2 id="clients-title" className="section-title">
+          Hands for the agents.
+        </h2>
+        <p className="section-description">
+          Two apps let {luckyplan.name} work where people work. Both show what they are doing, and
+          both can be stopped by the person at the screen.
+        </p>
+        <ClientApps />
+      </section>
+
       <section className="band-tint section" aria-labelledby="practice-title">
         <div className="shell split">
           <div>
@@ -120,10 +136,9 @@ export default async function HomePage() {
               One engineer, run like a team.
             </h2>
             <p className="section-description">
-              {luckyplan.name} is built by one person working with coding and research agents. In
-              the eleven days to December 5, 2026, 115 backend pull requests were merged. That
-              pace only holds with discipline around specifications, verification
-              and operations.
+              {luckyplan.name} is built by one person working with coding and research agents.
+              From December 1 to 24, 2026, 575 backend pull requests were merged. That pace only
+              holds with discipline around specifications, verification and operations.
             </p>
           </div>
           <div className="card panel">

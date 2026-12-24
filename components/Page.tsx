@@ -2,6 +2,7 @@ import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactButton, ContactDialog } from "@/components/Contact";
+import { HeaderWorld } from "@/components/HeaderWorld";
 import { BrandMark, GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { luckyplan } from "@/data/luckyplan";
 import { profile } from "@/data/site";
@@ -16,7 +17,7 @@ const navItems: { key: NavKey; label: string; href: string }[] = [
 
 function SiteHeader({ active }: { active: NavKey }) {
   return (
-    <header className="site-header">
+    <HeaderWorld>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -39,18 +40,18 @@ function SiteHeader({ active }: { active: NavKey }) {
         </div>
         <ContactButton className="button button-outline nav-cta">Get in touch</ContactButton>
       </nav>
-    </header>
+    </HeaderWorld>
   );
 }
 
 function SiteFooter() {
   return (
-    <footer className="site-footer" id="contact">
+    <footer className="site-footer fire fire-canvas" data-world="fire" id="contact">
       <div className="shell">
         <div className="footer-cta">
           <div>
             <p className="eyebrow">Contact</p>
-            <h2>Have a system that needs to ship?</h2>
+            <h2>Have a system that needs to go live?</h2>
             <p>
               I take on a small number of contract engagements alongside LuckyPlan: Web3 products,
               data and indexing pipelines, agent tooling, and full-stack delivery from scope to
@@ -58,10 +59,10 @@ function SiteFooter() {
             </p>
           </div>
           <div className="actions">
-            <ContactButton className="button button-mint">
+            <ContactButton className="button button-primary">
               Send a message <Mail size={16} aria-hidden="true" />
             </ContactButton>
-            <a className="button button-night" href={profile.resumePath} target="_blank" rel="noreferrer">
+            <a className="button button-outline" href={profile.resumePath} target="_blank" rel="noreferrer">
               Resume <FileText size={16} aria-hidden="true" />
             </a>
           </div>
