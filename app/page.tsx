@@ -6,6 +6,7 @@ import { PostList, WorkCard } from "@/components/Lists";
 import { ClientApps, Gate } from "@/components/IceAndFire";
 import { FeatureGrid } from "@/components/LuckyPlanBlocks";
 import { Page } from "@/components/Page";
+import { Scene } from "@/components/Scene";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { luckyplan } from "@/data/luckyplan";
 import { experience, headlineStats, profile, stackGroups } from "@/data/site";
@@ -38,6 +39,7 @@ export default async function HomePage() {
   return (
     <Page active="home">
       <section className="hero" aria-labelledby="hero-title">
+        <Scene layout="hero" />
         <div className="shell hero-layout">
           <div>
             <p className="eyebrow pill">

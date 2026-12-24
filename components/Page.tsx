@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { ContactButton, ContactDialog } from "@/components/Contact";
 import { HeaderWorld } from "@/components/HeaderWorld";
 import { BrandMark, GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { Scene } from "@/components/Scene";
+import { Tilt } from "@/components/Tilt";
 import { luckyplan } from "@/data/luckyplan";
 import { profile } from "@/data/site";
 
@@ -47,6 +49,7 @@ function SiteHeader({ active }: { active: NavKey }) {
 function SiteFooter() {
   return (
     <footer className="site-footer fire fire-canvas" data-world="fire" id="contact">
+      <Scene layout="embers" />
       <div className="shell">
         <div className="footer-cta">
           <div>
@@ -99,6 +102,7 @@ export function Page({ active, children }: { active: NavKey; children: ReactNode
       </main>
       <SiteFooter />
       <ContactDialog />
+      <Tilt />
     </>
   );
 }

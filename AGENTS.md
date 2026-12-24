@@ -73,6 +73,7 @@ Operational note for Codex:
    - avoid unnecessary client-side JavaScript
    - use optimized media patterns (including Next.js image best practices where applicable)
    - avoid large blocking assets without clear reason
+   - motion: CSS first; the 3D scene is plain WebGL (`lib/crystal-gl.ts`), pauses off screen and stands still for reduced motion
 5. Do not silently break SEO-critical metadata or canonical routing behavior.
 6. Follow existing project patterns before introducing new architecture.
 
