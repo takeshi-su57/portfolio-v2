@@ -10,7 +10,7 @@ import { archive, caseStudies } from "@/data/work";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "LuckyPlan, a research platform for perpetual-DEX trading, plus client case studies across DeFi, trading and AI products.",
+    "LuckyPlan, where trading plans are proven before real money, plus client case studies across DeFi, trading and AI products.",
 };
 
 export default function ProjectsPage() {

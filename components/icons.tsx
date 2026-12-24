@@ -1,16 +1,17 @@
 import type { SVGProps } from "react";
 
-/* Monogram in the Velocity geometry: slanted green strokes with an amber tick. */
+/* Monogram in the Velocity geometry. On ice it is green with an ember spark, on
+   fire molten with a green spark, like the LuckyPlan logo. */
 export function BrandMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" {...props}>
-      <rect width="40" height="40" rx="9" fill="#087A50" />
-      <path d="M9 11h15l-1.2 4.6h-5L14.4 29H9.6l3.4-13.4H7.8Z" fill="#fff" />
+      <rect width="40" height="40" rx="9" fill="var(--accent)" />
+      <path d="M9 11h15l-1.2 4.6h-5L14.4 29H9.6l3.4-13.4H7.8Z" fill="var(--accent-ink)" />
       <path
         d="M26.4 11h7.2l-1.1 4.4h-5c-1.2 0-1.9.5-2.1 1.3-.2.8.3 1.2 1.3 1.5l2 .6c2.6.8 3.7 2.4 3 5-.8 3.3-3.3 5.2-7 5.2h-4.5l1.1-4.4h4c1.200 0 1.900-.4 2.100-1.300.2-.8-.2-1.200-1.300-1.500l-2-.6c-2.500-.8-3.600-2.500-2.900-5.200.800-3.100 3-5 6.200-5Z"
-        fill="#fff"
+        fill="var(--accent-ink)"
       />
-      <path d="M27 31h6l-3 3h-4Z" fill="#F59B24" />
+      <path d="M27 31h6l-3 3h-4Z" className="brand-spark" />
     </svg>
   );
 }

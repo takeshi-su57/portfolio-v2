@@ -15,7 +15,7 @@ export const profile = {
     defaultTitle: "Takeshi Suzuki | Senior Full-Stack Engineer, Founder of LuckyPlan",
     titleTemplate: "%s | Takeshi Suzuki",
     description:
-      "Senior full-stack engineer building LuckyPlan, a research platform for perpetual-DEX trading. Eight years shipping Web3, AI and SaaS products end to end.",
+      "Senior full-stack engineer building LuckyPlan, a platform that proves a copy-trading plan in simulation and on paper before it touches real money. Eight years shipping Web3, AI and SaaS products end to end.",
   },
 } as const;
 
@@ -24,12 +24,12 @@ export interface Stat {
   label: string;
 }
 
-/* Figures for LuckyPlan are counted from the repositories (December 2026). */
+/* Figures for LuckyPlan are counted from the repositories (December 24, 2026). */
 export const headlineStats: Stat[] = [
   { value: "8+", label: "Years shipping production software" },
-  { value: "1,600+", label: "Backend commits on LuckyPlan since October 2024" },
-  { value: "110", label: "Backend releases published from CI" },
-  { value: "1,480+", label: "Automated backend test cases" },
+  { value: "3,550+", label: "Backend commits on LuckyPlan since October 2024" },
+  { value: "430+", label: "Backend releases published from CI" },
+  { value: "4,100+", label: "Automated backend tests" },
 ];
 
 export interface ExperienceItem {
@@ -45,9 +45,10 @@ export const experience: ExperienceItem[] = [
     company: "LuckyPlan",
     period: "Oct 2024 – Present",
     highlights: [
-      "Designed and built a research platform for perpetual-DEX trading: on-chain indexers for Gains Network, GMX and Avantis, leaderboards, a trade-replay simulation engine, and an algo trading track with studies, verdicts and paper trading.",
+      "Designed and built a copy-trading research platform that reads traders on six perpetual DEXs across EVM chains, Solana and Hyperliquid, replays their history under one account's fees and limits, and runs the result on paper with signed orders.",
+      "Built the real-money path behind it, off by default: a separate signing vault, account-wide loss limits, and a rule that paper has to match its simulation first.",
       "Built a distributed compute fleet with signed, admin-approved nodes, leased tasks, a Go host over gRPC, and staged fleet upgrades.",
-      "Exposed the research workflow to AI agents through more than a hundred MCP tools with shared permissions, approvals and an audit trail.",
+      "Opened the platform to AI agents through 166 MCP tools with shared permissions, approvals and an audit trail, and shipped a Chrome extension and a Rust desktop app that let agents work on a person's screen with their consent.",
     ],
   },
   {
@@ -102,11 +103,11 @@ export const experience: ExperienceItem[] = [
 export const stackGroups: { group: string; items: string[] }[] = [
   {
     group: "Frontend",
-    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "HeroUI", "Apollo Client", "wagmi"],
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "HeroUI", "Apollo Client", "wagmi", "WXT"],
   },
   {
     group: "Backend",
-    items: ["Node.js", "NestJS", "GraphQL", "gRPC", "Go", "BullMQ", "Prisma"],
+    items: ["Node.js", "NestJS", "GraphQL", "gRPC", "Go", "Rust", "Tauri", "BullMQ", "Prisma"],
   },
   {
     group: "Data",
@@ -114,11 +115,11 @@ export const stackGroups: { group: string; items: string[] }[] = [
   },
   {
     group: "Web3",
-    items: ["EVM", "Sui", "Solana", "Botanix", "viem", "Indexers", "Wallet flows"],
+    items: ["EVM", "Solana", "Hyperliquid", "Sui", "Botanix", "viem", "Indexers", "Wallet flows"],
   },
   {
     group: "AI engineering",
-    items: ["MCP", "Claude Code", "Codex", "Agent supervision", "LangGraph", "RAG", "Optuna"],
+    items: ["MCP", "Computer use", "Browser agents", "Claude Code", "Codex", "Agent supervision", "LangGraph", "RAG"],
   },
   {
     group: "Infrastructure",
