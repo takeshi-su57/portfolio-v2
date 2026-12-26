@@ -7,7 +7,7 @@ period: "May – Aug 2024"
 summary: "How one Gains Network trader with over $500K in verifiable on-chain profit led me to treat public trading history as product material."
 ---
 
-LuckyPlan, the copy trading platform I have been building since 2024, did not begin with a pitch deck or a market thesis. It began with a public leaderboard and one trader whose results I could verify myself. This chapter covers that first observation, the second look a few months later, and the change in perspective that came out of both.
+LuckyPlans, the copy trading platform I have been building since 2024, did not begin with a pitch deck or a market thesis. It began with a public leaderboard and one trader whose results I could verify myself. This chapter covers that first observation, the second look a few months later, and the change in perspective that came out of both.
 
 ## Where I was in May 2024
 
@@ -49,4 +49,4 @@ Looking back, the trader himself was the trigger, not the point. What mattered w
 
 > Public trading history can support discovery, discovery can support comparison, comparison can support plans, plans can support simulation, and simulation can eventually support safer execution.
 
-That chain was not fully clear to me in 2024, but the direction was. LuckyPlan did not come from certainty. It came from a question that was too practical to leave in a notes app, and the next step was to research whether anyone had already answered it.
+That chain was not fully clear to me in 2024, but the direction was. LuckyPlans did not come from certainty. It came from a question that was too practical to leave in a notes app, and the next step was to research whether anyone had already answered it.

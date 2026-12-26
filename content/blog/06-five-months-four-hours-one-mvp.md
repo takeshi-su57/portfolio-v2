@@ -4,10 +4,10 @@ part: 2
 partTitle: "The Build"
 chapter: 6
 period: "Late 2024 – Mar 2025"
-summary: "How LuckyPlan went from a proof of concept to a deployed testnet MVP by March 2025, built solo in about four hours a night over five months."
+summary: "How LuckyPlans went from a proof of concept to a deployed testnet MVP by March 2025, built solo in about four hours a night over five months."
 ---
 
-By March 2025, LuckyPlan, my copy trading platform for on-chain perpetual DEXs, had moved from a technical experiment to a working system. It was deployed on a VPS with **8GB RAM, 160GB NVMe storage** and a stable network connection, and it ran continuously on testnet with mock assets. It could listen to on-chain events, process copy trading logic, manage bots, organize them into plans, and open copied positions in a controlled environment. This chapter covers what it took to get there and what the MVP did and did not prove.
+By March 2025, LuckyPlans, my copy trading platform for on-chain perpetual DEXs, had moved from a technical experiment to a working system. It was deployed on a VPS with **8GB RAM, 160GB NVMe storage** and a stable network connection, and it ran continuously on testnet with mock assets. It could listen to on-chain events, process copy trading logic, manage bots, organize them into plans, and open copied positions in a controlled environment. This chapter covers what it took to get there and what the MVP did and did not prove.
 
 ## From proof of concept to system
 
@@ -19,11 +19,11 @@ So the question became what had to exist around the loop. The list was long: per
 
 The most important design decision in this period was making **plans** the center of the product. The simplest copy trading setup is one bot following one trader. It is easy to explain and easy to build, and it leaves the user dependent on a single trader.
 
-In LuckyPlan a bot represents one trader-following relationship or one specific copy behavior, and a plan organizes several bots. A bot is an action; a plan is a structure. A plan can include multiple traders, give them different ratios, represent a strategy, and be paused, changed, tested and compared over time. That moves the product from "follow this trader" to "organize this idea". It is also where the name came from. The product was called LuckyPlans at the time, later shortened to LuckyPlan: "lucky" kept the original impulse, and "plans" described what the product actually did.
+In LuckyPlans a bot represents one trader-following relationship or one specific copy behavior, and a plan organizes several bots. A bot is an action; a plan is a structure. A plan can include multiple traders, give them different ratios, represent a strategy, and be paused, changed, tested and compared over time. That moves the product from "follow this trader" to "organize this idea". It is also where the name came from. The product was called LuckyPlans at the time, later shortened to LuckyPlans: "lucky" kept the original impulse, and "plans" described what the product actually did.
 
 ## Four hours a night
 
-The MVP took around five months, and it was not built full time. I had a day job and treated that responsibility seriously, so LuckyPlan had to fit around it. Most of the work happened at night, usually about four hours a day, across backend services, database models, indexers, bot logic, plan structure, deployment and testnet execution.
+The MVP took around five months, and it was not built full time. I had a day job and treated that responsibility seriously, so LuckyPlans had to fit around it. Most of the work happened at night, usually about four hours a day, across backend services, database models, indexers, bot logic, plan structure, deployment and testnet execution.
 
 It was not a glamorous routine. Some nights produced real progress, and others produced only a better understanding of why the system was broken. At least one bug turned out to have three separate causes, all of them mine. But the routine held. Four hours is unremarkable on any single day and substantial over five months. I had no team, only a direction, a schedule, and enough stubbornness to come back to it every evening.
 
@@ -41,7 +41,7 @@ Testnet was therefore the right checkpoint, not a limitation. It let me validate
 
 ## What the MVP proved
 
-By March 2025 LuckyPlan had the foundation of a real product:
+By March 2025 LuckyPlans had the foundation of a real product:
 
 - backend architecture and database models
 - on-chain event indexing and leaderboard infrastructure
@@ -51,4 +51,4 @@ By March 2025 LuckyPlan had the foundation of a real product:
 
 > The MVP did not prove the business, profitability, or readiness for real capital. It proved that the system could exist.
 
-Progress during those five months rarely looked significant on any given day: one database model, one indexer bug, one failed transaction finally understood. The lesson I took from it is that steady rhythm matters more than speed, because the pieces only connect if you keep returning to them. At the end of this stage LuckyPlan was not public and not safe for real funds, but it was deployed and working. The open question had moved from whether copy trading could technically work to whether it could become a structured product around discovery, plans, simulation and safer execution.
+Progress during those five months rarely looked significant on any given day: one database model, one indexer bug, one failed transaction finally understood. The lesson I took from it is that steady rhythm matters more than speed, because the pieces only connect if you keep returning to them. At the end of this stage LuckyPlans was not public and not safe for real funds, but it was deployed and working. The open question had moved from whether copy trading could technically work to whether it could become a structured product around discovery, plans, simulation and safer execution.

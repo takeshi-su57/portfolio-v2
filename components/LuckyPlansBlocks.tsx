@@ -18,7 +18,7 @@ import {
   architectureLayers,
   features,
   type FeatureIcon,
-} from "@/data/luckyplan";
+} from "@/data/luckyplans";
 
 const featureIcons: Record<FeatureIcon, LucideIcon> = {
   scan: ScanSearch,

@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 /* Monogram in the Velocity geometry. On ice it is green with an ember spark, on
-   fire molten with a green spark, like the LuckyPlan logo. */
+   fire molten with a green spark, like the LuckyPlans logo. */
 export function BrandMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" {...props}>

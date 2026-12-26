@@ -7,11 +7,11 @@ period: "Late 2024 – Early 2025"
 summary: "Building a multi-chain trader leaderboard from raw Gains Network events, and cutting its rebuild from almost 10 hours to under 3 minutes."
 ---
 
-LuckyPlan is a copy trading platform built on public on-chain trading data. Once its first proof of concept could copy a trader's position on testnet, an obvious gap appeared: the system could copy a trader, but it had no way to decide which one. A copy engine without trader discovery is like a search engine with one result. That gap led to the leaderboard, which I expected to be a table with some filters and which turned out to be the project's first real data infrastructure problem.
+LuckyPlans is a copy trading platform built on public on-chain trading data. Once its first proof of concept could copy a trader's position on testnet, an obvious gap appeared: the system could copy a trader, but it had no way to decide which one. A copy engine without trader discovery is like a search engine with one result. That gap led to the leaderboard, which I expected to be a table with some filters and which turned out to be the project's first real data infrastructure problem.
 
 ## Why a top 10 was not enough
 
-Existing perp DEX leaderboards are useful, but they are highlight reels. A top 10 shows the most impressive traders and stops there. LuckyPlan is built around plans that combine several traders, so it needed a much broader set of traders and enough history on each to ask better questions:
+Existing perp DEX leaderboards are useful, but they are highlight reels. A top 10 shows the most impressive traders and stops there. LuckyPlans is built around plans that combine several traders, so it needed a much broader set of traders and enough history on each to ask better questions:
 
 - Who is consistent?
 - Who is still active?
@@ -52,14 +52,14 @@ So I rebuilt the leaderboard around snapshots and incremental updates. The first
 | Run time | Almost 10 hours | Less than 3 minutes |
 | When it runs | Once, for the initial build | Every day |
 
-The speedup mattered less as a benchmark than for what it allowed. With a 3-minute update, LuckyPlan could maintain daily rankings, expose a far wider set of traders than a top 10, and keep the data fresh enough for discovery and simulation.
+The speedup mattered less as a benchmark than for what it allowed. With a 3-minute update, LuckyPlans could maintain daily rankings, expose a far wider set of traders than a top 10, and keep the data fresh enough for discovery and simulation.
 
 ## What the leaderboard gave the product
 
-The executor answered whether the system could copy a trade. The leaderboard answered a better product question: who the system should study first. It gave LuckyPlan a memory by turning scattered on-chain events into structured trader history, and it became the base for comparing behavior, building plans and testing ideas before any real execution.
+The executor answered whether the system could copy a trade. The leaderboard answered a better product question: who the system should study first. It gave LuckyPlans a memory by turning scattered on-chain events into structured trader history, and it became the base for comparing behavior, building plans and testing ideas before any real execution.
 
-It also set the tone of the product. LuckyPlan was not supposed to say that a trader looks profitable and should be followed. It was supposed to present the data and the behavior and let the comparison be made on evidence, which is less exciting and considerably more useful.
+It also set the tone of the product. LuckyPlans was not supposed to say that a trader looks profitable and should be followed. It was supposed to present the data and the behavior and let the comparison be made on evidence, which is less exciting and considerably more useful.
 
 > A leaderboard looks like a table. Making that table reliable took multi-chain indexing, historical event processing, database design, snapshot logic, duplicate protection and incremental updates.
 
-After this work LuckyPlan had more than an executor. It had a data layer, a history layer and the beginning of trader discovery, and going from 10 hours to 3 minutes is what moved it from a side experiment toward infrastructure that could grow.
+After this work LuckyPlans had more than an executor. It had a data layer, a history layer and the beginning of trader discovery, and going from 10 hours to 3 minutes is what moved it from a side experiment toward infrastructure that could grow.

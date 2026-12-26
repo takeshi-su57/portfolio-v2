@@ -180,12 +180,12 @@ export interface ArchiveRow {
 export const archive: ArchiveRow[] = [
   {
     year: "2024 – now",
-    title: "LuckyPlan",
+    title: "LuckyPlans",
     kind: "Copy-trading research platform",
     role: "Founder and engineer",
     stack: ["NestJS", "Next.js", "Go", "gRPC", "ClickHouse"],
     status: "Production",
-    href: "/projects/luckyplan",
+    href: "/projects/luckyplans",
     linkLabel: "Case study",
   },
   {

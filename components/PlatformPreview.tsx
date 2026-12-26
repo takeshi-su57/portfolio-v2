@@ -99,7 +99,7 @@ const x = (index: number) => ((index / (POINTS - 1)) * (WIDTH - 2) + 1).toFixed(
 const line = (values: number[]) =>
   values.map((value, index) => `${index ? "L" : "M"}${x(index)} ${y(value)}`).join(" ");
 
-/* Illustrative snapshot of the path in LuckyPlan, from research to real money.
+/* Illustrative snapshot of the path in LuckyPlans, from research to real money.
    Picking Live puts `fire` on the window: token values change, markup does not. */
 export function PlatformPreview() {
   const [active, setActive] = useState<StageKey>("simulation");
@@ -112,7 +112,7 @@ export function PlatformPreview() {
   }
 
   return (
-    <figure className="hero-visual" aria-label="The path from simulation to real money in LuckyPlan">
+    <figure className="hero-visual" aria-label="The path from simulation to real money in LuckyPlans">
       <div className="stage-switch" role="group" aria-label="Choose a stage">
         {stages.map(({ key, name, hint }) => (
           <button
@@ -131,7 +131,7 @@ export function PlatformPreview() {
         <div className="window-top">
           <div>
             <LineChart size={16} aria-hidden="true" />
-            <span>LuckyPlan</span>
+            <span>LuckyPlans</span>
           </div>
           <span className={onFire ? "tag tag-live" : "tag"}>Illustrative data</span>
         </div>
