@@ -7,7 +7,7 @@ period: "May – Jun 2025"
 summary: "We built a backtest engine with regression-based trader scoring, cut a run from one hour to five minutes, and found a 200% per month result."
 ---
 
-In spring 2025, LuckyPlan was a working copy trading MVP for perpetual DEXs with no evidence that its strategies made money. Professional traders had asked me for ROI, a backtest, and an exact strategy, and I had none of the three. This chapter covers the month in which my brother Hiroshi and I built the backtest engine, automated trader selection, and produced a result that was far better than we had any right to expect.
+In spring 2025, LuckyPlans was a working copy trading MVP for perpetual DEXs with no evidence that its strategies made money. Professional traders had asked me for ROI, a backtest, and an exact strategy, and I had none of the three. This chapter covers the month in which my brother Hiroshi and I built the backtest engine, automated trader selection, and produced a result that was far better than we had any right to expect.
 
 ## Backtest first, not a rebuild
 
@@ -15,7 +15,7 @@ My first instinct was to improve the product with a cleaner architecture and mor
 
 He was right, and the reason was data. The system had already collected the event logs and leaderboard history needed to replay the past, so nothing new had to be built before we could start asking what that history supported.
 
-The backtest also forced a product decision. Until then, choosing whom to copy was manual: inspect trader profiles, pick candidates, create a plan, run bots. The system needed to choose the best candidates from the leaderboard by itself, and a backtest needed to verify the choice before any plan was created. LuckyPlan would move from manual analysis and manual plan creation to automatic plan generation checked against history.
+The backtest also forced a product decision. Until then, choosing whom to copy was manual: inspect trader profiles, pick candidates, create a plan, run bots. The system needed to choose the best candidates from the leaderboard by itself, and a backtest needed to verify the choice before any plan was created. LuckyPlans would move from manual analysis and manual plan creation to automatic plan generation checked against history.
 
 ## Scoring traders with linear regression
 
@@ -51,6 +51,6 @@ My confidence rose sharply. I started thinking about what the returns could beco
 
 ## What the result did and did not show
 
-The lasting outcome of this month was the product direction. LuckyPlan stopped being only a system that follows traders the user picks, and became a system that scores traders, tests a strategy against history, and generates plans from the result.
+The lasting outcome of this month was the product direction. LuckyPlans stopped being only a system that follows traders the user picks, and became a system that scores traders, tests a strategy against history, and generates plans from the result.
 
 The number itself was a different matter. I understood, in principle, that a backtest is only a backtest. In practice I treated it as proof and began planning around it. The engine had shown that a strategy fit the past very well. It had not shown that the strategy would survive live execution or a change in market conditions, and we had not yet tested either. The next step was to run it with real money, which is where those two questions were answered.

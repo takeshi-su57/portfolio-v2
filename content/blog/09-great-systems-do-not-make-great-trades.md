@@ -7,7 +7,7 @@ period: "May – Aug 2025"
 summary: "Live trading with 5,000 USDC exposed vault bugs, server outages, an RPC-caused liquidation, and a strategy that no longer worked on recent Gains Network data."
 ---
 
-In mid-2025 LuckyPlan, my copy trading system for perpetual DEXs, had a backtest showing roughly 200% profit per month on historical Gains Network data. My brother Hiroshi, who was building it with me, wanted to stay careful. I was less patient, and I believed the system needed a first real user, so I became that user with real USDC on mainnet. This chapter covers what the following three months of live trading showed.
+In mid-2025 LuckyPlans, my copy trading system for perpetual DEXs, had a backtest showing roughly 200% profit per month on historical Gains Network data. My brother Hiroshi, who was building it with me, wanted to stay careful. I was less patient, and I believed the system needed a first real user, so I became that user with real USDC on mainnet. This chapter covers what the following three months of live trading showed.
 
 ## The first deposit
 

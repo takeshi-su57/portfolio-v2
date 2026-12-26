@@ -4,11 +4,11 @@ import { ContactButton } from "@/components/Contact";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { PostList, WorkCard } from "@/components/Lists";
 import { ClientApps, Gate } from "@/components/IceAndFire";
-import { FeatureGrid } from "@/components/LuckyPlanBlocks";
+import { FeatureGrid } from "@/components/LuckyPlansBlocks";
 import { Page } from "@/components/Page";
 import { Scene } from "@/components/Scene";
 import { PlatformPreview } from "@/components/PlatformPreview";
-import { luckyplan } from "@/data/luckyplan";
+import { luckyplans } from "@/data/luckyplans";
 import { experience, headlineStats, profile, stackGroups } from "@/data/site";
 import { caseStudies } from "@/data/work";
 import { getPosts } from "@/lib/blog";
@@ -51,12 +51,12 @@ export default async function HomePage() {
             </h1>
             <p className="hero-description">
               I&apos;m {profile.fullName}, a senior full-stack engineer with eight years in
-              production. Today I build {luckyplan.name}, where a trading plan is proven in
+              production. Today I build {luckyplans.name}, where a trading plan is proven in
               simulation, then on paper, before it can touch real money.
             </p>
             <div className="actions">
-              <Link className="button button-primary" href="/projects/luckyplan">
-                See LuckyPlan <ArrowRight size={17} aria-hidden="true" />
+              <Link className="button button-primary" href="/projects/luckyplans">
+                See LuckyPlans <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link className="button button-outline" href="/projects">
                 Selected work
@@ -89,27 +89,27 @@ export default async function HomePage() {
         </dl>
       </section>
 
-      <section id="luckyplan" className="section shell" aria-labelledby="luckyplan-title">
+      <section id="luckyplans" className="section shell" aria-labelledby="luckyplans-title">
         <div className="section-head">
           <div>
-            <p className="eyebrow">Current work · {luckyplan.name}</p>
-            <h2 id="luckyplan-title" className="section-title">
+            <p className="eyebrow">Current work · {luckyplans.name}</p>
+            <h2 id="luckyplans-title" className="section-title">
               Proof first, then real money.
             </h2>
           </div>
-          <p className="section-description">{luckyplan.summary}</p>
+          <p className="section-description">{luckyplans.summary}</p>
         </div>
         <FeatureGrid />
         <div className="note-row">
           <p>
-            {luckyplan.name} runs on paper today. Real-money trading is built and stays off by
+            {luckyplans.name} runs on paper today. Real-money trading is built and stays off by
             default.
           </p>
           <div className="actions">
-            <Link className="text-link" href="/projects/luckyplan">
+            <Link className="text-link" href="/projects/luckyplans">
               Read the case study <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <a className="text-link" href={luckyplan.url} target="_blank" rel="noreferrer">
+            <a className="text-link" href={luckyplans.url} target="_blank" rel="noreferrer">
               luckyplans.xyz <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
@@ -124,7 +124,7 @@ export default async function HomePage() {
           Hands for the agents.
         </h2>
         <p className="section-description">
-          Two apps let {luckyplan.name} work where people work. Both show what they are doing, and
+          Two apps let {luckyplans.name} work where people work. Both show what they are doing, and
           both can be stopped by the person at the screen.
         </p>
         <ClientApps />
@@ -138,7 +138,7 @@ export default async function HomePage() {
               One engineer, run like a team.
             </h2>
             <p className="section-description">
-              {luckyplan.name} is built by one person working with coding and research agents.
+              {luckyplans.name} is built by one person working with coding and research agents.
               From December 1 to 24, 2026, 575 backend pull requests were merged. That pace only
               holds with discipline around specifications, verification and operations.
             </p>
@@ -171,7 +171,7 @@ export default async function HomePage() {
               Shipped for other teams.
             </h2>
             <p className="section-description">
-              Before and alongside {luckyplan.name}: DeFi and trading products where wallet
+              Before and alongside {luckyplans.name}: DeFi and trading products where wallet
               reliability, chain data and launch dates all mattered.
             </p>
           </div>
@@ -192,7 +192,7 @@ export default async function HomePage() {
             <div>
               <p className="eyebrow">Writing</p>
               <h2 id="writing-title" className="section-title">
-                Building LuckyPlan, in {posts.length} chapters.
+                Building LuckyPlans, in {posts.length} chapters.
               </h2>
               <p className="section-description">
                 An engineer&apos;s account of two years: the first leaderboard, a backtest that

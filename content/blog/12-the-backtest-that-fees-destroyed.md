@@ -7,7 +7,7 @@ period: "Nov 2025 – Mar 2026"
 summary: "I built a composable strategy backtester with Optuna search. Two strong results failed, one on trading costs and one on forward validation, with no money lost."
 ---
 
-LuckyPlan began as a copy trading system built on public leaderboards of perpetual DEX traders. After live copy trading lost money in 2025, I concluded that asking who had made money was the wrong question, because a leaderboard records who won without explaining why. From November 2025 to March 2026 I worked on the second question: how they made it. This chapter covers the strategy research system I built to answer that, and the two promising results it correctly rejected.
+LuckyPlans began as a copy trading system built on public leaderboards of perpetual DEX traders. After live copy trading lost money in 2025, I concluded that asking who had made money was the wrong question, because a leaderboard records who won without explaining why. From November 2025 to March 2026 I worked on the second question: how they made it. This chapter covers the strategy research system I built to answer that, and the two promising results it correctly rejected.
 
 ## Reading leaderboards as strategy fingerprints
 

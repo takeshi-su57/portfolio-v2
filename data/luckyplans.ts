@@ -1,16 +1,16 @@
 /*
- * LuckyPlan content. Product facts follow the public landing page
+ * LuckyPlans content. Product facts follow the public landing page
  * (https://luckyplans.xyz); the figures are counted from the repositories
  * on December 24, 2026.
  */
 
-export const luckyplan = {
-  name: "LuckyPlan",
+export const luckyplans = {
+  name: "LuckyPlans",
   url: "https://luckyplans.xyz",
   repoUrl: "https://github.com/takeshi-su57/luckyplans",
   tagline: "Proof before real money, for copy trading on perpetual DEXs",
   summary:
-    "LuckyPlan reads traders on six perpetual DEXs, replays their history under your own fees and account limits, and runs the plan on paper before real money can get near it. I designed and built it end to end.",
+    "LuckyPlans reads traders on six perpetual DEXs, replays their history under your own fees and account limits, and runs the plan on paper before real money can get near it. I designed and built it end to end.",
   role: "Founder and sole engineer",
   timeline: "Oct 2024 – Present",
   status: "In production on paper, real money off by default",
@@ -332,7 +332,7 @@ export const milestones: { period: string; title: string; body: string }[] = [
   {
     period: "Autumn 2026",
     title: "Research platform",
-    body: "The node fleet with a Go host, MCP access for agents, observability, and the LuckyPlan name.",
+    body: "The node fleet with a Go host, MCP access for agents, observability, and the LuckyPlans name.",
   },
   {
     period: "Dec 2026",

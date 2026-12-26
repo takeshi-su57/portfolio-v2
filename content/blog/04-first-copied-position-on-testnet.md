@@ -7,7 +7,7 @@ period: "Late 2024 – Early 2025"
 summary: "A one-month proof of concept on Gains Network testnet: indexer, parser, position manager and executor turning a leader's trade into a copied position."
 ---
 
-LuckyPlan is a copy trading platform that watches public on-chain trades on perpetual DEXs and mirrors them for followers. After about a month of reading Gains Network contracts and tracing events, research alone had stopped being useful. I needed proof that the central idea worked, so I set one goal: detect a leader trader's on-chain action and open a copied position from it.
+LuckyPlans is a copy trading platform that watches public on-chain trades on perpetual DEXs and mirrors them for followers. After about a month of reading Gains Network contracts and tracing events, research alone had stopped being useful. I needed proof that the central idea worked, so I set one goal: detect a leader trader's on-chain action and open a copied position from it.
 
 ## Scope: only the loop
 
@@ -30,9 +30,9 @@ Testnet gave me a place to make those mistakes safely. I could send bad transact
 
 ## The first time it worked
 
-I worked on the proof of concept for about a month. Parts of it were hardcoded, parts were rough, and the structure was not something I would present as a final architecture. That was acceptable, because elegance was not what I was testing. I was testing the riskiest assumption in the whole project: that LuckyPlan could observe a leader's on-chain behavior and turn it into a copied trade.
+I worked on the proof of concept for about a month. Parts of it were hardcoded, parts were rough, and the structure was not something I would present as a final architecture. That was acceptable, because elegance was not what I was testing. I was testing the riskiest assumption in the whole project: that LuckyPlans could observe a leader's on-chain behavior and turn it into a copied trade.
 
-Then one day the loop completed. A leader event came in, the indexer caught it, the backend processed it, the executor sent the transaction, and a copied position opened on testnet. I checked the logs, then the position, then both again, since excitement is not a verification method. It held up. The position had not been opened by hand, and it was not just a database row standing in for progress. It was a real testnet position opened end to end by the first LuckyPlan flow.
+Then one day the loop completed. A leader event came in, the indexer caught it, the backend processed it, the executor sent the transaction, and a copied position opened on testnet. I checked the logs, then the position, then both again, since excitement is not a verification method. It held up. The position had not been opened by hand, and it was not just a database row standing in for progress. It was a real testnet position opened end to end by the first LuckyPlans flow.
 
 I came close to yelling. It is possible that I did.
 
@@ -53,6 +53,6 @@ The proof of concept did not solve the product. It removed the main reason not t
 
 > An early demo does not need to be polished. It needs to prove the hardest assumption.
 
-For LuckyPlan the hardest assumption was never the interface. It was whether a system could observe a trader's on-chain action and respond with a copied position. The proof of concept answered that. It was rough and script-like, and nowhere near ready for public use, but it worked.
+For LuckyPlans the hardest assumption was never the interface. It was whether a system could observe a trader's on-chain action and respond with a copied position. The proof of concept answered that. It was rough and script-like, and nowhere near ready for public use, but it worked.
 
-Once the engine had run end to end, LuckyPlan was no longer a research project. It was something I had to build properly, and the first practical question that raised was which traders the system should be copying in the first place.
+Once the engine had run end to end, LuckyPlans was no longer a research project. It was something I had to build properly, and the first practical question that raised was which traders the system should be copying in the first place.
