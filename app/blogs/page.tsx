@@ -6,7 +6,7 @@ import { getPosts, groupByPart } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Building LuckyPlan: an engineer's account of two years of indexers, backtests, real-money losses, a reset, and the research platform that followed.",
+    "Building LuckyPlans: an engineer's account of two years of indexers, backtests, real-money losses, a reset, and the research platform that followed.",
 };
 
 export default async function BlogsPage() {
@@ -19,7 +19,7 @@ export default async function BlogsPage() {
       <section className="page-hero">
         <div className="shell page-hero-inner">
           <p className="eyebrow">Writing · A series</p>
-          <h1>Building LuckyPlan.</h1>
+          <h1>Building LuckyPlans.</h1>
           <p className="section-description">
             An engineer&apos;s account of two years on one product: the leaderboard that started
             it, a backtest that looked too good, real money lost, a reset that deleted half the

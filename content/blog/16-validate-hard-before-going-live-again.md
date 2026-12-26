@@ -7,11 +7,11 @@ period: "Jul – Aug 2026"
 summary: "In July 2026 I set the rules for returning to live copy trading: parameters had to survive validation first, and August was a gate, not a deadline."
 ---
 
-By July 2026, LuckyPlan was on its third version. V3 was smaller and more focused than its predecessors, built around public leaderboards of on-chain traders and simulated copy trading plans, with real execution deliberately held back. That raised the next question. I had already proven the system could execute trades. What I had not shown was that it could identify copy trading parameters that deserved real capital. This chapter describes how I set up that work in mid-2026 and the rule I adopted for going live again.
+By July 2026, LuckyPlans was on its third version. V3 was smaller and more focused than its predecessors, built around public leaderboards of on-chain traders and simulated copy trading plans, with real execution deliberately held back. That raised the next question. I had already proven the system could execute trades. What I had not shown was that it could identify copy trading parameters that deserved real capital. This chapter describes how I set up that work in mid-2026 and the rule I adopted for going live again.
 
 ## Technical readiness is not trading validation
 
-The earlier LuckyPlan cycle followed a sequence that felt logical at each step. A trader looked strong, the backtest created confidence, the system was technically capable, and so execution seemed like the natural next move.
+The earlier LuckyPlans cycle followed a sequence that felt logical at each step. A trader looked strong, the backtest created confidence, the system was technically capable, and so execution seemed like the natural next move.
 
 Each of those signals was incomplete. A strong profile does not tell you whether the strategy behind it is still working. A good backtest does not guarantee that fees, slippage, spread, execution delay and regime changes were properly accounted for. A working engine says nothing about the maturity of the decisions fed into it.
 
@@ -46,7 +46,7 @@ That was a real change in how I worked. In the first cycle, not executing felt l
 
 ## A broader product, and work alongside it
 
-Working this way also changed what I thought LuckyPlan was. The copy trading engine still mattered, but the larger opportunity was the infrastructure around better trading decisions. Leaderboards, simulation, trader behavior analysis, backtesting, validation and strategy research were meant to connect into one direction.
+Working this way also changed what I thought LuckyPlans was. The copy trading engine still mattered, but the larger opportunity was the infrastructure around better trading decisions. Leaderboards, simulation, trader behavior analysis, backtesting, validation and strategy research were meant to connect into one direction.
 
 | | Idea |
 | --- | --- |
@@ -61,6 +61,6 @@ During this period I was also looking for opportunities to help other founders b
 
 None of this was an argument for moving slowly, and I did not want caution to turn into paralysis. The principle I settled on was to move quickly where speed helps and slowly where judgment matters.
 
-Product iteration, research infrastructure and simulation were meant to improve fast. Real-money execution stayed gated by evidence. If LuckyPlan found copy trading edges that survived backtesting, simulation, realistic costs and forward-style verification, execution would be a reasonable next step. If it did not, the system would keep researching instead of forcing a trade because the engine happened to be capable.
+Product iteration, research infrastructure and simulation were meant to improve fast. Real-money execution stayed gated by evidence. If LuckyPlans found copy trading edges that survived backtesting, simulation, realistic costs and forward-style verification, execution would be a reasonable next step. If it did not, the system would keep researching instead of forcing a trade because the engine happened to be capable.
 
 A powerful engine without a mature decision process is not an advantage. It only amplifies mistakes faster. I had paid for that lesson once already and saw no need to buy the premium version. In the summer of 2026 the plan was to validate harder, execute later, and let the data earn my confidence before it got my money.

@@ -2,7 +2,7 @@ import { ArrowUpRight, GitMerge, Gauge, KeyRound, ShieldCheck, type LucideIcon }
 import type { ReactNode } from "react";
 import { GitHubIcon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
-import { type GuardIcon, clients, guards } from "@/data/luckyplan";
+import { type GuardIcon, clients, guards } from "@/data/luckyplans";
 
 const guardIcons: Record<GuardIcon, LucideIcon> = {
   shield: ShieldCheck,
@@ -23,7 +23,7 @@ export function Gate({ children }: { children?: ReactNode }) {
             Research is ice. Real money is fire.
           </h2>
           <p className="section-description">
-            In LuckyPlan, everything you can safely try again is cold and clear. The moment a page
+            In LuckyPlans, everything you can safely try again is cold and clear. The moment a page
             holds real money, the whole app turns to fire, so nobody mistakes one for the other.
           </p>
           <p className="section-description">

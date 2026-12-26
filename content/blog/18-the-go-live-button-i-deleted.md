@@ -7,7 +7,7 @@ period: "Dec 2026"
 summary: "In December 2026 I built the path to real money, found that its safety gate could be passed by doing nothing, and removed the button that opened it."
 ---
 
-The previous chapter ended with live execution still in design. In the weeks that followed, that design became code. By December 24, 2026, LuckyPlan could take a copy trading plan from simulation to paper to a real account. It had still not sent a real order. This chapter covers what I built in between, and a mistake in the gate that was supposed to protect me from myself.
+The previous chapter ended with live execution still in design. In the weeks that followed, that design became code. By December 24, 2026, LuckyPlans could take a copy trading plan from simulation to paper to a real account. It had still not sent a real order. This chapter covers what I built in between, and a mistake in the gate that was supposed to protect me from myself.
 
 ## Paper that does not know it is paper
 
@@ -65,7 +65,7 @@ I removed it. Real money is now a paper run with one flag changed. The same step
 | After the start | Its own steps | The same steps as paper |
 | Loss limit | Could be added | Required |
 
-A day later the scope got smaller as well. LuckyPlan still reads traders on six exchanges, but every copy now trades on one of them, Hyperliquid.
+A day later the scope got smaller as well. LuckyPlans still reads traders on six exchanges, but every copy now trades on one of them, Hyperliquid.
 
 ## Ice and fire
 

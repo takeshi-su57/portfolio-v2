@@ -1,7 +1,7 @@
 export const profile = {
   fullName: "Takeshi Suzuki",
   initials: "TS",
-  role: "Senior Full-Stack Engineer and Founder of LuckyPlan",
+  role: "Senior Full-Stack Engineer and Founder of LuckyPlans",
   location: "Remote",
   githubUsername: "takeshi-su57",
   siteUrl: "https://takeshi-suzuki.vercel.app",
@@ -12,10 +12,10 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/takeshi-suzuki-449636248/",
   },
   seo: {
-    defaultTitle: "Takeshi Suzuki | Senior Full-Stack Engineer, Founder of LuckyPlan",
+    defaultTitle: "Takeshi Suzuki | Senior Full-Stack Engineer, Founder of LuckyPlans",
     titleTemplate: "%s | Takeshi Suzuki",
     description:
-      "Senior full-stack engineer building LuckyPlan, a platform that proves a copy-trading plan in simulation and on paper before it touches real money. Eight years shipping Web3, AI and SaaS products end to end.",
+      "Senior full-stack engineer building LuckyPlans, a platform that proves a copy-trading plan in simulation and on paper before it touches real money. Eight years shipping Web3, AI and SaaS products end to end.",
   },
 } as const;
 
@@ -24,10 +24,10 @@ export interface Stat {
   label: string;
 }
 
-/* Figures for LuckyPlan are counted from the repositories (December 24, 2026). */
+/* Figures for LuckyPlans are counted from the repositories (December 24, 2026). */
 export const headlineStats: Stat[] = [
   { value: "8+", label: "Years shipping production software" },
-  { value: "3,550+", label: "Backend commits on LuckyPlan since October 2024" },
+  { value: "3,550+", label: "Backend commits on LuckyPlans since October 2024" },
   { value: "430+", label: "Backend releases published from CI" },
   { value: "4,100+", label: "Automated backend tests" },
 ];
@@ -42,7 +42,7 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     title: "Founder and Engineer",
-    company: "LuckyPlan",
+    company: "LuckyPlans",
     period: "Oct 2024 – Present",
     highlights: [
       "Designed and built a copy-trading research platform that reads traders on six perpetual DEXs across EVM chains, Solana and Hyperliquid, replays their history under one account's fees and limits, and runs the result on paper with signed orders.",

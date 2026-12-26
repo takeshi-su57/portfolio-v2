@@ -4,13 +4,13 @@ import Link from "next/link";
 import { WorkCard } from "@/components/Lists";
 import { Page } from "@/components/Page";
 import { PlatformPreview } from "@/components/PlatformPreview";
-import { luckyplan } from "@/data/luckyplan";
+import { luckyplans } from "@/data/luckyplans";
 import { archive, caseStudies } from "@/data/work";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "LuckyPlan, where trading plans are proven before real money, plus client case studies across DeFi, trading and AI products.",
+    "LuckyPlans, where trading plans are proven before real money, plus client case studies across DeFi, trading and AI products.",
 };
 
 export default function ProjectsPage() {
@@ -30,27 +30,27 @@ export default function ProjectsPage() {
       <section className="section shell" aria-labelledby="flagship-title">
         <p className="eyebrow">Current product</p>
         <h2 id="flagship-title" className="section-title">
-          {luckyplan.name}
+          {luckyplans.name}
         </h2>
         <div className="card flagship">
           <div>
             <p className="feature-label">
-              {luckyplan.role} · {luckyplan.timeline}
+              {luckyplans.role} · {luckyplans.timeline}
             </p>
-            <h3>{luckyplan.tagline}.</h3>
-            <p>{luckyplan.summary}</p>
+            <h3>{luckyplans.tagline}.</h3>
+            <p>{luckyplans.summary}</p>
             <ul className="chips" role="list">
-              {luckyplan.stack.map((item) => (
+              {luckyplans.stack.map((item) => (
                 <li className="chip" key={item}>
                   {item}
                 </li>
               ))}
             </ul>
             <div className="actions">
-              <Link className="button button-primary" href="/projects/luckyplan">
+              <Link className="button button-primary" href="/projects/luckyplans">
                 Read the case study <ArrowRight size={17} aria-hidden="true" />
               </Link>
-              <a className="button button-outline" href={luckyplan.url} target="_blank" rel="noreferrer">
+              <a className="button button-outline" href={luckyplans.url} target="_blank" rel="noreferrer">
                 Visit luckyplans.xyz <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>

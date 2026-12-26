@@ -4,10 +4,10 @@ part: 5
 partTitle: "The Reset"
 chapter: 14
 period: "May 2026"
-summary: "In May 2026 I restarted LuckyPlan as V3 by removing almost half the codebase and narrowing the product to two things: leaderboards and simulation."
+summary: "In May 2026 I restarted LuckyPlans as V3 by removing almost half the codebase and narrowing the product to two things: leaderboards and simulation."
 ---
 
-By May 2026, LuckyPlan had been a copy trading proof of concept, a leaderboard engine, a backtesting system, a real-money experiment and a multi-platform V2 architecture. The live execution period had lost money. The V2 expansion had made the system technically stronger and operationally more dangerous. Months of strategy research had shown how fees, spread, slippage and overfitting can make a backtest look far better than reality. I had good reasons to stop, and the question that month was a plain one: throw the project away, or rebuild it properly.
+By May 2026, LuckyPlans had been a copy trading proof of concept, a leaderboard engine, a backtesting system, a real-money experiment and a multi-platform V2 architecture. The live execution period had lost money. The V2 expansion had made the system technically stronger and operationally more dangerous. Months of strategy research had shown how fees, spread, slippage and overfitting can make a backtest look far better than reality. I had good reasons to stop, and the question that month was a plain one: throw the project away, or rebuild it properly.
 
 ## Why I kept going
 
@@ -19,7 +19,7 @@ What I could not do was rebuild it in the same shape. That constraint defined V3
 
 Reading the V1 and V2 code was like reading a log of my own decisions. There was a real trading execution UI from the period when I wanted to prove the system with live funds. There was complex plan management from the time I believed multi-trader plans would be the main user experience. Around those sat bot settings, platform abstractions, strategy research components, admin tools and internal flows.
 
-None of it had been added carelessly, and that was the difficulty. Bad features are easy to delete. The hard ones are the features that were reasonable when they were written. Together they meant LuckyPlan was trying to be a copy trading engine, a portfolio planner, a strategy research lab, a multi-platform infrastructure layer, an admin dashboard and a private trading cockpit at the same time. That is a great deal of surface area for one person to keep moving.
+None of it had been added carelessly, and that was the difficulty. Bad features are easy to delete. The hard ones are the features that were reasonable when they were written. Together they meant LuckyPlans was trying to be a copy trading engine, a portfolio planner, a strategy research lab, a multi-platform infrastructure layer, an admin dashboard and a private trading cockpit at the same time. That is a great deal of surface area for one person to keep moving.
 
 The first serious V3 work was not a feature. I removed **almost half of the codebase**.
 
@@ -31,7 +31,7 @@ Deleting code you worked hard to write is an odd experience. I could remember th
 
 The most visible change was moving the interface from a dark theme to a light one. That sounds cosmetic, but it marked a change of audience.
 
-The old LuckyPlan looked like a private control room: dark screens, logs, dashboards and execution flows. That suits a founder alone at night trying to understand why a bot did something strange, and for most of the project that founder was the only user. V3 had to be something a stranger could open and explore without a two-hour briefing from me. The product's implicit message changed from *connect funds and trust the engine* to *look at the data, study the behavior, understand the simulation*.
+The old LuckyPlans looked like a private control room: dark screens, logs, dashboards and execution flows. That suits a founder alone at night trying to understand why a bot did something strange, and for most of the project that founder was the only user. V3 had to be something a stranger could open and explore without a two-hour briefing from me. The product's implicit message changed from *connect funds and trust the engine* to *look at the data, study the behavior, understand the simulation*.
 
 ## Leaderboards and simulation at the center
 

@@ -7,7 +7,7 @@ period: "Late 2024"
 summary: "Research into existing copy trading products turned a copy-one-trader idea into the plan model: several bots, weighted by ratio, under one structure."
 ---
 
-LuckyPlan started from a single question: can I copy a profitable on-chain trader I found on a public leaderboard? Before writing any code I spent time researching that question, and the research changed the product. This chapter covers what I found in the market, why copying one trader looked too fragile, and how the plan model became the core idea.
+LuckyPlans started from a single question: can I copy a profitable on-chain trader I found on a public leaderboard? Before writing any code I spent time researching that question, and the research changed the product. This chapter covers what I found in the market, why copying one trader looked too fragile, and how the plan model became the core idea.
 
 ## The market already existed
 
@@ -48,11 +48,11 @@ There is nothing sophisticated in that table, but it changes what the user is do
 
 > A copy button says "I trust this trader." A plan says "this is how I want to structure my exposure."
 
-This is also when the name made sense. The product was called LuckyPlans at the time and has since been shortened to LuckyPlan. The "lucky" half came from the original impulse of seeing a great trader and wanting to follow that luck. The "plan" half is what made it a serious product: structure applied to public trader behavior.
+This is also when the name made sense. The product was called LuckyPlans at the time and has since been shortened to LuckyPlans. The "lucky" half came from the original impulse of seeing a great trader and wanting to follow that luck. The "plan" half is what made it a serious product: structure applied to public trader behavior.
 
 ## The first product shape
 
-By the end of this phase I had more questions than answers, but the direction was settled. LuckyPlan would not be another follow-this-trader product. It needed:
+By the end of this phase I had more questions than answers, but the direction was settled. LuckyPlans would not be another follow-this-trader product. It needed:
 
 - trader discovery
 - plans built from multiple traders
