@@ -45,10 +45,10 @@ export const experience: ExperienceItem[] = [
     company: "LuckyPlans",
     period: "Oct 2024 – Present",
     highlights: [
-      "Designed and built a copy-trading research platform that reads traders on six perpetual DEXs across EVM chains, Solana and Hyperliquid, replays their history under one account's fees and limits, and runs the result on paper with signed orders.",
-      "Built the real-money path behind it, off by default: a separate signing vault, account-wide loss limits, and a rule that paper has to match its simulation first.",
-      "Built a distributed compute fleet with signed, admin-approved nodes, leased tasks, a Go host over gRPC, and staged fleet upgrades.",
-      "Opened the platform to AI agents through 166 MCP tools with shared permissions, approvals and an audit trail, and shipped a Chrome extension and a Rust desktop app that let agents work on a person's screen with their consent.",
+      "Designed and built a copy-trading research platform that reads traders on six perpetual DEXs across EVM chains, Solana and Hyperliquid, replays their history under one account's fees and limits, and runs the result on paper.",
+      "Built the real-money path behind it, off by default: keys held apart from the server, account-wide loss limits, and a rule that paper has to match its simulation first.",
+      "Built a distributed compute fleet of admin-approved machines, with staged upgrades.",
+      "Opened the platform to AI agents with scoped permissions, approvals and an audit trail, and shipped a Chrome extension and a Rust desktop app that let agents work on a person's screen with their consent.",
     ],
   },
   {
@@ -111,7 +111,7 @@ export const stackGroups: { group: string; items: string[] }[] = [
   },
   {
     group: "Data",
-    items: ["PostgreSQL", "Redis", "ClickHouse", "Parquet", "MongoDB", "MySQL"],
+    items: ["PostgreSQL", "Redis", "ClickHouse", "MongoDB", "MySQL"],
   },
   {
     group: "Web3",

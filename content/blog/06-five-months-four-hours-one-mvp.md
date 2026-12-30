@@ -7,7 +7,7 @@ period: "Late 2024 – Mar 2025"
 summary: "How LuckyPlans went from a proof of concept to a deployed testnet MVP by March 2025, built solo in about four hours a night over five months."
 ---
 
-By March 2025, LuckyPlans, my copy trading platform for on-chain perpetual DEXs, had moved from a technical experiment to a working system. It was deployed on a VPS with **8GB RAM, 160GB NVMe storage** and a stable network connection, and it ran continuously on testnet with mock assets. It could listen to on-chain events, process copy trading logic, manage bots, organize them into plans, and open copied positions in a controlled environment. This chapter covers what it took to get there and what the MVP did and did not prove.
+By March 2025, LuckyPlans, my copy trading platform for on-chain perpetual DEXs, had moved from a technical experiment to a working system. It was deployed on a small VPS, and it ran continuously on testnet with mock assets. It could listen to on-chain events, process copy trading logic, manage bots, organize them into plans, and open copied positions in a controlled environment. This chapter covers what it took to get there and what the MVP did and did not prove.
 
 ## From proof of concept to system
 
@@ -19,7 +19,7 @@ So the question became what had to exist around the loop. The list was long: per
 
 The most important design decision in this period was making **plans** the center of the product. The simplest copy trading setup is one bot following one trader. It is easy to explain and easy to build, and it leaves the user dependent on a single trader.
 
-In LuckyPlans a bot represents one trader-following relationship or one specific copy behavior, and a plan organizes several bots. A bot is an action; a plan is a structure. A plan can include multiple traders, give them different ratios, represent a strategy, and be paused, changed, tested and compared over time. That moves the product from "follow this trader" to "organize this idea". It is also where the name came from. The product was called LuckyPlans at the time, later shortened to LuckyPlans: "lucky" kept the original impulse, and "plans" described what the product actually did.
+In LuckyPlans a bot represents one trader-following relationship or one specific copy behavior, and a plan organizes several bots. A bot is an action; a plan is a structure. A plan can include multiple traders, give them different ratios, represent a strategy, and be paused, changed, tested and compared over time. That moves the product from "follow this trader" to "organize this idea". It is also where the name LuckyPlans came from: "lucky" kept the original impulse, and "plans" described what the product actually did.
 
 ## Four hours a night
 
@@ -35,7 +35,7 @@ It was still rough. It needed better monitoring, safer state handling, stronger 
 
 ## Why it stayed on testnet
 
-Technically, the system could have moved toward real trading once real USDC was funded to the connected Arbitrum address. I did not want to treat that as a small configuration change. In ordinary SaaS a backend bug breaks a page. In copy trading a backend bug can open a position with the wrong size, direction, leverage or timing, which is a financial event and not a bug report.
+Technically, the system could have moved toward real trading once real USDC was funded to its account. I did not want to treat that as a small configuration change. In ordinary SaaS a backend bug breaks a page. In copy trading a backend bug can open a position with the wrong size, direction, leverage or timing, which is a financial event and not a bug report.
 
 Testnet was therefore the right checkpoint, not a limitation. It let me validate the core behavior without pretending the system had earned the right to touch real capital. Before that, it needed stronger monitoring, safer execution, better risk controls, reliable recovery and more evidence.
 

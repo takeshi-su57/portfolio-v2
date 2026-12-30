@@ -32,13 +32,13 @@ The path I chose was to keep the core and isolate what differs per protocol. Eac
 
 GMX was the first target. If one platform did not have enough good traders, GMX would widen the search. I built the integration, connected the data flow, and ran the backtest.
 
-The result was much better than on Gains Network alone, with many more strong leaders and more active behavior to select from. It appeared to confirm the whole reasoning behind V2: the architecture worked, the integration worked, and the wider trader universe looked richer.
+The result looked better than anything I had seen on a single exchange. It appeared to confirm the whole reasoning behind V2: the architecture worked, the integration worked, and the wider trader universe looked richer.
 
 A disciplined operator would have treated this as the start of an observation period. I started executing with real assets immediately. It did not feel reckless at the time, because I had already been through RPC failures, vault logic bugs, broken leader links, and one round of backtest-versus-live disappointment, and I believed those lessons were now built in. Technically many of them were. But a better architecture says nothing about whether a strategy is safe, and I let one stand in for the other.
 
 ## What happened with real money
 
-Live behavior diverged from the backtest at once. There were too many signals and too many positions, and no profit. More signals and more positions did not mean more edge.
+Live behavior diverged from the backtest at once. There was far more activity than I had expected, and no profit. More activity did not mean more edge.
 
 I read this as a configuration problem and changed the main settings. That was the second mistake. Adjusting core parameters on a live account, under pressure, with no fresh validation, is not optimization. It replaces a tested configuration with an untested one at the worst possible moment.
 

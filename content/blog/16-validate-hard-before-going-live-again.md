@@ -55,7 +55,7 @@ Working this way also changed what I thought LuckyPlans was. The copy trading en
 
 Copy trading that looks only at the visible winner is shallow. The product needed to ask what kind of behavior produced a result, whether that behavior still existed, whether it could be copied under real conditions, and whether the risk was acceptable. I did not see V3's focus on simulation and public data as a retreat from execution. It was the foundation execution should have had from the start.
 
-During this period I was also looking for opportunities to help other founders build and launch their companies. Before the V3 restart I had worked with an Israeli founder on an AI-native product, and that taught me a great deal about fast iteration, technical decisions under pressure, and building a team without slowing delivery. Taking someone else's idea from concept to launch demands clear communication, firm prioritization and practical architecture decisions, and those habits carried back into my own project.
+During this period I was also looking for opportunities to help other founders build and launch their companies. Before the V3 restart I had worked with another founder on an AI-native product, and that taught me a great deal about fast iteration, technical decisions under pressure, and building a team without slowing delivery. Taking someone else's idea from concept to launch demands clear communication, firm prioritization and practical architecture decisions, and those habits carried back into my own project.
 
 ## The operating principle
 

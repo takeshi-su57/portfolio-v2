@@ -48,7 +48,7 @@ There is nothing sophisticated in that table, but it changes what the user is do
 
 > A copy button says "I trust this trader." A plan says "this is how I want to structure my exposure."
 
-This is also when the name made sense. The product was called LuckyPlans at the time and has since been shortened to LuckyPlans. The "lucky" half came from the original impulse of seeing a great trader and wanting to follow that luck. The "plan" half is what made it a serious product: structure applied to public trader behavior.
+This is also when the name LuckyPlans made sense. The "lucky" half came from the original impulse of seeing a great trader and wanting to follow that luck. The "plans" half is what made it a serious product: structure applied to public trader behavior.
 
 ## The first product shape
 

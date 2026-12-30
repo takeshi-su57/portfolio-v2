@@ -1,10 +1,9 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GitHubIcon } from "@/components/icons";
 import { PostList } from "@/components/Lists";
 import { ClientApps, Gate, Worlds } from "@/components/IceAndFire";
-import { ArchitectureDiagram, FeatureGrid } from "@/components/LuckyPlansBlocks";
+import { FeatureGrid } from "@/components/LuckyPlansBlocks";
 import { Page } from "@/components/Page";
 import { Scene } from "@/components/Scene";
 import { PlatformPreview } from "@/components/PlatformPreview";
@@ -14,7 +13,7 @@ import { getPosts } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "LuckyPlans case study",
   description:
-    "How LuckyPlans is built: trade history from six perpetual DEXs, a replay engine on a node fleet, a guarded path to real money, agent tools, and the ice and fire design system.",
+    "How LuckyPlans is built: trade history from six perpetual DEXs, replay under real costs, a guarded path to real money, supervised research agents, and the ice and fire design system.",
 };
 
 export default async function LuckyPlansPage() {
@@ -41,9 +40,6 @@ export default async function LuckyPlansPage() {
             <div className="actions">
               <a className="button button-primary" href={luckyplans.url} target="_blank" rel="noreferrer">
                 Visit luckyplans.xyz <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-              <a className="button button-outline" href={luckyplans.repoUrl} target="_blank" rel="noreferrer">
-                <GitHubIcon size={16} /> Public repository
               </a>
             </div>
           </div>
@@ -131,25 +127,6 @@ export default async function LuckyPlansPage() {
           </p>
         </div>
         <Worlds />
-      </section>
-
-      <section className="band section" aria-labelledby="architecture-title">
-        <div className="shell">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">Architecture</p>
-            <h2 id="architecture-title" className="section-title">
-              From on-chain trades to research.
-            </h2>
-          </div>
-          <p className="section-description">
-            Backend services turn trade events into each trader&apos;s position history. One API
-            serves every client, a separate fleet runs the simulations, and a separate vault holds
-            the keys.
-          </p>
-        </div>
-        <ArchitectureDiagram />
-        </div>
       </section>
 
       <section className="section shell" aria-labelledby="clients-title">

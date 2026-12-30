@@ -24,7 +24,7 @@ const practices = [
   },
   {
     title: "Verify in a sandbox, then release",
-    body: "Changes are exercised against throwaway databases and side instances before they reach the live system.",
+    body: "Changes are exercised in isolation before they reach the live system.",
   },
   {
     title: "Make the system explain itself",

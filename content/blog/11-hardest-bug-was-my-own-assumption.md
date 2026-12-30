@@ -11,7 +11,7 @@ By October 2025, LuckyPlans, my copy trading system for perpetual DEXs, was in b
 
 ## The situation after the failure
 
-Until then the project had been shared. My brother Hiroshi had been involved in the backtest idea, the parameter research, the strategy discussions and the first live execution attempts, and he was often the one slowing me down when I got ahead of the evidence. After the failure he had to step back. He had his own business and responsibilities, and he could return to his previous company. He was disappointed, but his path was clear.
+Until then the project had been shared. My brother had been involved in the backtest idea, the parameter research, the strategy discussions and the first live execution attempts, and he was often the one slowing me down when I got ahead of the evidence. After the failure he had to step back. He had his own responsibilities to return to. He was disappointed, but his path was clear.
 
 Mine was less clear. Earlier in 2025 I had left stable company work because I did not believe LuckyPlans could succeed as a part-time project. That made the failure more expensive, because I now needed two things at once: an explanation and an income. For a while my days went to finding work and my nights went to the post-mortem. It was a low period, and I spent part of it asking whether LuckyPlans was still a startup direction or had become an expensive hobby with a very serious backend. The two look alike from the outside. The difference is whether the work is moving toward evidence or protecting the founder's belief, and at that point some of mine was doing the second.
 

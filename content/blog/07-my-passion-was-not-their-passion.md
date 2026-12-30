@@ -11,7 +11,7 @@ By March 2025 I had a working MVP of LuckyPlans, a copy trading system for perpe
 
 ## The first person who understood
 
-The first serious pitch went to my elder brother, Hiroshi. He is a senior software engineer with almost ten years of experience, so I could explain the whole thing at full depth: public on-chain data, trader behavior, bots, plans, and how visible blockchain activity could be organized into trading strategies. He understood it quickly, became interested, and agreed to work on it with me.
+The first serious pitch went to my elder brother. He is an experienced software engineer, so I could explain the whole thing at full depth: public on-chain data, trader behavior, bots, plans, and how visible blockchain activity could be organized into trading strategies. He understood it quickly, became interested, and agreed to work on it with me.
 
 That mattered more than I expected. After months of building alone, my judgment was shaped entirely by the project. Everything made sense to me because I had lived through every contract investigation and failed transaction. Hearing someone I respect say the idea was interesting was the first sign that it made sense outside my own head. It was not market validation, but the project now had a second engineer.
 
@@ -25,9 +25,9 @@ This was my first clear lesson in the difference between **interest** and **comm
 
 ## The questions I could not answer
 
-I decided I needed feedback from people closer to trading and finance. About two weeks later, Hiroshi and I presented LuckyPlans in Hong Kong to Chung and his friend Joe. Both are strong in trading and finance. Chung has a mathematics degree and had worked as a professional trader at a large Swiss bank.
+I decided I needed feedback from people closer to trading and finance. About two weeks later, my brother and I presented LuckyPlans in Hong Kong to two people with professional trading backgrounds.
 
-The conversation was different from the start. My friends had asked product questions: whether users could follow traders, whether positions were copied automatically, how plans were structured. Chung and Joe asked about evidence.
+The conversation was different from the start. My friends had asked product questions: whether users could follow traders, whether positions were copied automatically, how plans were structured. These two asked about evidence.
 
 - What is the ROI?
 - Where is the backtest, and what does it show?
@@ -50,4 +50,4 @@ They saw a trading product, an early system that worked, and a founder who belie
 
 The pitches did not end the project. They reordered it. Backtesting stopped being a feature for later and became the foundation: before asking anyone to trust LuckyPlans, I needed historical results, a clearly stated strategy, and a way to describe risk. I also needed to become the first serious user of my own system, so that the proof came from usage and not from a presentation.
 
-At the end of this period I had the same MVP, one committed collaborator in Hiroshi, and no investors or outside users. I also had a precise list of what was missing, supplied by people who knew trading far better than I did. The next phase of work was to reduce the amount of belief the product required, starting with a backtest engine built on the event data we had already collected.
+At the end of this period I had the same MVP, one committed collaborator in my brother, and no investors or outside users. I also had a precise list of what was missing, supplied by people who knew trading far better than I did. The next phase of work was to reduce the amount of belief the product required, starting with a backtest engine built on the event data we had already collected.
