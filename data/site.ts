@@ -1,7 +1,7 @@
 export const profile = {
   fullName: "Takeshi Suzuki",
   initials: "TS",
-  role: "Senior Full-Stack Engineer and Founder of LuckyPlan",
+  role: "Senior Full-Stack Engineer and Founder of LuckyPlans",
   location: "Remote",
   githubUsername: "takeshi-su57",
   siteUrl: "https://takeshi-suzuki.vercel.app",
@@ -12,10 +12,10 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/takeshi-suzuki-449636248/",
   },
   seo: {
-    defaultTitle: "Takeshi Suzuki | Senior Full-Stack Engineer, Founder of LuckyPlan",
+    defaultTitle: "Takeshi Suzuki | Senior Full-Stack Engineer, Founder of LuckyPlans",
     titleTemplate: "%s | Takeshi Suzuki",
     description:
-      "Senior full-stack engineer building LuckyPlan, a platform that proves a copy-trading plan in simulation and on paper before it touches real money. Eight years shipping Web3, AI and SaaS products end to end.",
+      "Senior full-stack engineer building LuckyPlans, a platform that proves a copy-trading plan in simulation and on paper before it touches real money. Eight years shipping Web3, AI and SaaS products end to end.",
   },
 } as const;
 
@@ -24,10 +24,10 @@ export interface Stat {
   label: string;
 }
 
-/* Figures for LuckyPlan are counted from the repositories (December 24, 2026). */
+/* Figures for LuckyPlans are counted from the repositories (December 24, 2026). */
 export const headlineStats: Stat[] = [
   { value: "8+", label: "Years shipping production software" },
-  { value: "3,550+", label: "Backend commits on LuckyPlan since October 2024" },
+  { value: "3,550+", label: "Backend commits on LuckyPlans since October 2024" },
   { value: "430+", label: "Backend releases published from CI" },
   { value: "4,100+", label: "Automated backend tests" },
 ];
@@ -42,13 +42,13 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     title: "Founder and Engineer",
-    company: "LuckyPlan",
+    company: "LuckyPlans",
     period: "Oct 2024 – Present",
     highlights: [
-      "Designed and built a copy-trading research platform that reads traders on six perpetual DEXs across EVM chains, Solana and Hyperliquid, replays their history under one account's fees and limits, and runs the result on paper with signed orders.",
-      "Built the real-money path behind it, off by default: a separate signing vault, account-wide loss limits, and a rule that paper has to match its simulation first.",
-      "Built a distributed compute fleet with signed, admin-approved nodes, leased tasks, a Go host over gRPC, and staged fleet upgrades.",
-      "Opened the platform to AI agents through 166 MCP tools with shared permissions, approvals and an audit trail, and shipped a Chrome extension and a Rust desktop app that let agents work on a person's screen with their consent.",
+      "Designed and built a copy-trading research platform that reads traders on six perpetual DEXs across EVM chains, Solana and Hyperliquid, replays their history under one account's fees and limits, and runs the result on paper.",
+      "Built the real-money path behind it, off by default: keys held apart from the server, account-wide loss limits, and a rule that paper has to match its simulation first.",
+      "Built a distributed compute fleet of admin-approved machines, with staged upgrades.",
+      "Opened the platform to AI agents with scoped permissions, approvals and an audit trail, and shipped a Chrome extension and a Rust desktop app that let agents work on a person's screen with their consent.",
     ],
   },
   {
@@ -111,7 +111,7 @@ export const stackGroups: { group: string; items: string[] }[] = [
   },
   {
     group: "Data",
-    items: ["PostgreSQL", "Redis", "ClickHouse", "Parquet", "MongoDB", "MySQL"],
+    items: ["PostgreSQL", "Redis", "ClickHouse", "MongoDB", "MySQL"],
   },
   {
     group: "Web3",

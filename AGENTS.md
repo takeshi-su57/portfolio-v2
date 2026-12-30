@@ -52,12 +52,12 @@ Operational note for Codex:
 
 ## Repo Map
 
-- `app/`: routes (App Router): home, `/projects`, `/projects/luckyplan`, `/projects/[slug]`, `/blogs`, `/blogs/[slug]`
-- `components/`: page shell, contact dialog, LuckyPlan blocks, lists
-- `data/`: profile, experience, LuckyPlan facts, client case studies
+- `app/`: routes (App Router): home, `/projects`, `/projects/luckyplans`, `/projects/[slug]`, `/blogs`, `/blogs/[slug]`
+- `components/`: page shell, contact dialog, LuckyPlans blocks, lists
+- `data/`: profile, experience, LuckyPlans facts, client case studies
 - `content/blog/`: one markdown file per blog chapter (frontmatter + body)
 - `lib/`: blog loader and markdown renderer
-- `styles/global.css`: design tokens and component classes, shared with the LuckyPlan landing page and web app
+- `styles/global.css`: design tokens and component classes, shared with the LuckyPlans landing page and web app
 - `public/`: static assets (images, fonts, resume)
 
 ## Non-Negotiable Rules

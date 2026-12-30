@@ -6,7 +6,7 @@ import { STAGE_EVENT } from "@/components/Scene";
 
 const WIDTH = 560;
 const HEIGHT = 132;
-const MAX = 460;
+const MAX = 500;
 const MIN = -240;
 
 type StageKey = "simulation" | "paper" | "live";
@@ -30,14 +30,15 @@ const simulated = [
   313, 284, 341, 311, 401, 350, 377, 353, 380,
 ];
 const leader = [
-  0, -17, 24, -9, 16, -36, -21, 58, 19, 32, -42, -21, -73, -58, -101, -73, -86, -143, -111, -131,
-  -111, -170, -134, -177, -152, -204, -137, -154, -100, -120,
+  0, 61, 30, 94, 79, 135, 124, 33, 66, 27, 136, 100, 214, 190, 246, 200, 229, 282, 251, 345, 322,
+  381, 349, 416, 383, 486, 429, 461, 434, 466,
 ];
 const paper = [
   0, 44, 19, 70, 61, 101, 96, 12, 40, 10, 97, 70, 160, 149, 188, 151, 171, 214, 194, 262, 249, 295,
   270, 322, 300, 377, 334, 355, 337, 361,
 ];
-const live = [0, 20, 11, 38, 30, 57, 49, 8, 24, 31, 66, 52, 94, 88, 117, 101, 126];
+/* Real money is off: nothing has been sent, so its line stays at zero. */
+const live = simulated.map(() => 0);
 
 const stages: Stage[] = [
   {
@@ -51,7 +52,7 @@ const stages: Stage[] = [
       { label: "Copies taken", value: "212 of 260" },
       { label: "Max drawdown", value: "6.1%" },
     ],
-    legend: ["Reverse-copy follower", "Leader"],
+    legend: ["Follower, after fees", "Leader"],
     main: simulated,
     reference: leader,
     lossUsed: 24,
@@ -81,15 +82,15 @@ const stages: Stage[] = [
     title: "Same path, same rules, real money",
     subtitle: "Off by default. Opens only after paper has passed",
     metrics: [
-      { label: "Money at work", value: "$2,400", tone: "molten-figure" },
-      { label: "Result after fees", value: "+$126", tone: "positive" },
-      { label: "Missed copies", value: "0" },
+      { label: "Real money", value: "Off", tone: "molten-figure" },
+      { label: "Real orders sent", value: "0" },
+      { label: "Opens after", value: "Paper" },
     ],
-    legend: ["Live", "Paper run"],
+    legend: ["Live, off", "Paper run"],
     main: live,
     reference: paper,
-    lossUsed: 18,
-    note: "The layout did not change. Only the material did.",
+    lossUsed: 0,
+    note: "No real order has been sent. The layout does not change when one is. Only the material does.",
   },
 ];
 
@@ -99,7 +100,7 @@ const x = (index: number) => ((index / (POINTS - 1)) * (WIDTH - 2) + 1).toFixed(
 const line = (values: number[]) =>
   values.map((value, index) => `${index ? "L" : "M"}${x(index)} ${y(value)}`).join(" ");
 
-/* Illustrative snapshot of the path in LuckyPlan, from research to real money.
+/* Illustrative snapshot of the path in LuckyPlans, from research to real money.
    Picking Live puts `fire` on the window: token values change, markup does not. */
 export function PlatformPreview() {
   const [active, setActive] = useState<StageKey>("simulation");
@@ -112,7 +113,7 @@ export function PlatformPreview() {
   }
 
   return (
-    <figure className="hero-visual" aria-label="The path from simulation to real money in LuckyPlan">
+    <figure className="hero-visual" aria-label="The path from simulation to real money in LuckyPlans">
       <div className="stage-switch" role="group" aria-label="Choose a stage">
         {stages.map(({ key, name, hint }) => (
           <button
@@ -131,7 +132,7 @@ export function PlatformPreview() {
         <div className="window-top">
           <div>
             <LineChart size={16} aria-hidden="true" />
-            <span>LuckyPlan</span>
+            <span>LuckyPlans</span>
           </div>
           <span className={onFire ? "tag tag-live" : "tag"}>Illustrative data</span>
         </div>

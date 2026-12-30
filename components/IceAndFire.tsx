@@ -2,7 +2,7 @@ import { ArrowUpRight, GitMerge, Gauge, KeyRound, ShieldCheck, type LucideIcon }
 import type { ReactNode } from "react";
 import { GitHubIcon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
-import { type GuardIcon, clients, guards } from "@/data/luckyplan";
+import { type GuardIcon, clients, guards } from "@/data/luckyplans";
 
 const guardIcons: Record<GuardIcon, LucideIcon> = {
   shield: ShieldCheck,
@@ -23,7 +23,7 @@ export function Gate({ children }: { children?: ReactNode }) {
             Research is ice. Real money is fire.
           </h2>
           <p className="section-description">
-            In LuckyPlan, everything you can safely try again is cold and clear. The moment a page
+            In LuckyPlans, everything you can safely try again is cold and clear. The moment a page
             holds real money, the whole app turns to fire, so nobody mistakes one for the other.
           </p>
           <p className="section-description">
@@ -81,16 +81,16 @@ function Sample({ live = false }: { live?: boolean }) {
   return (
     <div className="card sample">
       <p className="sample-head">
-        Copy account <span className={live ? "tag tag-live" : "tag"}>{live ? "Live capital" : "Research"}</span>
+        Copy account, sample <span className={live ? "tag tag-live" : "tag"}>{live ? "Live capital" : "Research"}</span>
       </p>
       <dl className="metric-row">
         <div>
-          <dt>Result</dt>
-          <dd className="positive">+$126</dd>
-        </div>
-        <div>
           <dt>Open copies</dt>
           <dd>4</dd>
+        </div>
+        <div>
+          <dt>Missed copies</dt>
+          <dd>0</dd>
         </div>
         <div>
           <dt>Drawdown</dt>
@@ -125,7 +125,7 @@ export function Worlds() {
         <Sample live />
         <p className="world-note">
           <strong>Fire.</strong> Charcoal, smoked glass and ember. The same component with new
-          token values. Profit stays green.
+          token values. The figures are illustrative.
         </p>
       </div>
     </div>

@@ -1,28 +1,27 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GitHubIcon } from "@/components/icons";
 import { PostList } from "@/components/Lists";
 import { ClientApps, Gate, Worlds } from "@/components/IceAndFire";
-import { ArchitectureDiagram, FeatureGrid } from "@/components/LuckyPlanBlocks";
+import { FeatureGrid } from "@/components/LuckyPlansBlocks";
 import { Page } from "@/components/Page";
 import { Scene } from "@/components/Scene";
 import { PlatformPreview } from "@/components/PlatformPreview";
-import { decisions, luckyplan, milestones, scaleStats, techStack } from "@/data/luckyplan";
+import { decisions, luckyplans, milestones, scaleStats, techStack } from "@/data/luckyplans";
 import { getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "LuckyPlan case study",
+  title: "LuckyPlans case study",
   description:
-    "How LuckyPlan is built: trade history from six perpetual DEXs, a replay engine on a node fleet, a guarded path to real money, agent tools, and the ice and fire design system.",
+    "How LuckyPlans is built: trade history from six perpetual DEXs, replay under real costs, a guarded path to real money, supervised research agents, and the ice and fire design system.",
 };
 
-export default async function LuckyPlanPage() {
+export default async function LuckyPlansPage() {
   const posts = await getPosts();
   const related = posts.filter((post) => [5, 14, 17].includes(post.chapter));
 
   return (
-    <Page active="luckyplan">
+    <Page active="luckyplans">
       <section className="hero" aria-labelledby="lp-title">
         <Scene layout="hero" />
         <div className="shell hero-layout">
@@ -31,19 +30,16 @@ export default async function LuckyPlanPage() {
               <ArrowLeft size={15} aria-hidden="true" /> All work
             </Link>
             <p className="eyebrow pill">
-              <span className="status-dot" aria-hidden="true" /> Current product · {luckyplan.timeline}
+              <span className="status-dot" aria-hidden="true" /> Current product · {luckyplans.timeline}
             </p>
             <h1 id="lp-title">
-              LuckyPlan: <span style={{ whiteSpace: "nowrap" }}>proof before</span>{" "}
+              LuckyPlans: <span style={{ whiteSpace: "nowrap" }}>proof before</span>{" "}
               <span className="live-word">real money.</span>
             </h1>
-            <p className="hero-description">{luckyplan.summary}</p>
+            <p className="hero-description">{luckyplans.summary}</p>
             <div className="actions">
-              <a className="button button-primary" href={luckyplan.url} target="_blank" rel="noreferrer">
+              <a className="button button-primary" href={luckyplans.url} target="_blank" rel="noreferrer">
                 Visit luckyplans.xyz <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-              <a className="button button-outline" href={luckyplan.repoUrl} target="_blank" rel="noreferrer">
-                <GitHubIcon size={16} /> Public repository
               </a>
             </div>
           </div>
@@ -54,11 +50,11 @@ export default async function LuckyPlanPage() {
       <section className="band" aria-label="Project facts">
         <dl className="shell stats">
           <div>
-            <dd style={{ fontSize: "1.25rem" }}>{luckyplan.role}</dd>
+            <dd style={{ fontSize: "1.25rem" }}>{luckyplans.role}</dd>
             <dt>Role</dt>
           </div>
           <div>
-            <dd style={{ fontSize: "1.25rem" }}>{luckyplan.timeline}</dd>
+            <dd style={{ fontSize: "1.25rem" }}>{luckyplans.timeline}</dd>
             <dt>Timeline</dt>
           </div>
           <div>
@@ -88,7 +84,7 @@ export default async function LuckyPlanPage() {
               curve, and has a different bankroll and risk limit.
             </p>
             <p>
-              I learned that with real money in 2025. <strong>LuckyPlan exists to answer the
+              I learned that with real money in 2025. <strong>LuckyPlans exists to answer the
               question before any capital moves:</strong> under my fees, my limits and the
               prices I would really get, does this still work?
             </p>
@@ -131,25 +127,6 @@ export default async function LuckyPlanPage() {
           </p>
         </div>
         <Worlds />
-      </section>
-
-      <section className="band section" aria-labelledby="architecture-title">
-        <div className="shell">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">Architecture</p>
-            <h2 id="architecture-title" className="section-title">
-              From on-chain trades to research.
-            </h2>
-          </div>
-          <p className="section-description">
-            Backend services turn trade events into each trader&apos;s position history. One API
-            serves every client, a separate fleet runs the simulations, and a separate vault holds
-            the keys.
-          </p>
-        </div>
-        <ArchitectureDiagram />
-        </div>
       </section>
 
       <section className="section shell" aria-labelledby="clients-title">

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
- * Ice and fire, the design language of the LuckyPlan app.
+ * Ice and fire, the design language of the LuckyPlans app.
  *
  * Ice is research: a frosted canvas, clear glass panels, shards and icicles.
  * It is the look of everything that can be tried again. Fire is what goes
@@ -1443,7 +1443,7 @@
   height: auto;
 }
 
-/* Architecture diagram, ported from the LuckyPlan landing page */
+/* Architecture diagram, ported from the LuckyPlans landing page */
 
 .architecture {
   --stage-gap: clamp(1.4rem, 2.6vw, 2rem);
@@ -1948,7 +1948,7 @@
 /* ---------- Ice and fire: canvas and scenes ---------- */
 
 /* The canvas behind the page: soft white light with a trace of mint, and the
-   line-art tile of the LuckyPlan app. The tile is a mask, so each world inks
+   line-art tile of the LuckyPlans app. The tile is a mask, so each world inks
    it in its own colour. Text sits on glass or on the plain canvas. */
 body::before {
   position: fixed;

@@ -7,13 +7,13 @@ period: "Oct – Dec 2025"
 summary: "After live copy trading failed, I spent three months finding out why. The fault was not in the code but in assuming a strong leader is a safe copy target."
 ---
 
-By October 2025, LuckyPlan, my copy trading system for perpetual DEXs, was in better technical shape than it had ever been. The second version was no longer tied to one exchange. It had platform adapters, event parsers and a design closer to multi-platform trading infrastructure than a single bot. It had also just failed with real money. This chapter covers the three months after that, when I stopped building and tried to work out why a stronger system had produced a worse result.
+By October 2025, LuckyPlans, my copy trading system for perpetual DEXs, was in better technical shape than it had ever been. The second version was no longer tied to one exchange. It had platform adapters, event parsers and a design closer to multi-platform trading infrastructure than a single bot. It had also just failed with real money. This chapter covers the three months after that, when I stopped building and tried to work out why a stronger system had produced a worse result.
 
 ## The situation after the failure
 
-Until then the project had been shared. My brother Hiroshi had been involved in the backtest idea, the parameter research, the strategy discussions and the first live execution attempts, and he was often the one slowing me down when I got ahead of the evidence. After the failure he had to step back. He had his own business and responsibilities, and he could return to his previous company. He was disappointed, but his path was clear.
+Until then the project had been shared. My brother had been involved in the backtest idea, the parameter research, the strategy discussions and the first live execution attempts, and he was often the one slowing me down when I got ahead of the evidence. After the failure he had to step back. He had his own responsibilities to return to. He was disappointed, but his path was clear.
 
-Mine was less clear. Earlier in 2025 I had left stable company work because I did not believe LuckyPlan could succeed as a part-time project. That made the failure more expensive, because I now needed two things at once: an explanation and an income. For a while my days went to finding work and my nights went to the post-mortem. It was a low period, and I spent part of it asking whether LuckyPlan was still a startup direction or had become an expensive hobby with a very serious backend. The two look alike from the outside. The difference is whether the work is moving toward evidence or protecting the founder's belief, and at that point some of mine was doing the second.
+Mine was less clear. Earlier in 2025 I had left stable company work because I did not believe LuckyPlans could succeed as a part-time project. That made the failure more expensive, because I now needed two things at once: an explanation and an income. For a while my days went to finding work and my nights went to the post-mortem. It was a low period, and I spent part of it asking whether LuckyPlans was still a startup direction or had become an expensive hobby with a very serious backend. The two look alike from the outside. The difference is whether the work is moving toward evidence or protecting the founder's belief, and at that point some of mine was doing the second.
 
 ## Researching why copy trading fails
 
@@ -40,8 +40,8 @@ By November and December I understood that the thing I was debugging had changed
 
 | | Assumption |
 | --- | --- |
-| Before | If I can find great traders, analyze them well and copy them through a strong system, LuckyPlan creates value. |
-| After | If I can identify the strategy behind a trader's behavior, check that it survives different market conditions, model realistic execution costs and operate with strict risk discipline, then LuckyPlan may create value. |
+| Before | If I can find great traders, analyze them well and copy them through a strong system, LuckyPlans creates value. |
+| After | If I can identify the strategy behind a trader's behavior, check that it survives different market conditions, model realistic execution costs and operate with strict risk discipline, then LuckyPlans may create value. |
 
 The second version is harder to put on a landing page, but it is the one the evidence supported.
 
@@ -51,4 +51,4 @@ The second version is harder to put on a landing page, but it is the one the evi
 
 The failure had real technical contributors. Server issues, RPC problems and individual settings all mattered, but none of them was the root cause. I had trusted the idea of a great-looking leader too much, and no amount of engineering quality could compensate for that.
 
-The research did give me a direction. If profiles, win rates and PnL curves were not enough, I needed to understand what my leaders were actually doing: whether they were following trends, fading moves, trading ranges, or increasing risk after losses, and whether they were skilled or simply in the right market at the right time. That question led me into algorithmic trading, and it is what moved LuckyPlan from copying traders toward studying strategies.
+The research did give me a direction. If profiles, win rates and PnL curves were not enough, I needed to understand what my leaders were actually doing: whether they were following trends, fading moves, trading ranges, or increasing risk after losses, and whether they were skilled or simply in the right market at the right time. That question led me into algorithmic trading, and it is what moved LuckyPlans from copying traders toward studying strategies.

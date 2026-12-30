@@ -6,13 +6,13 @@ import { HeaderWorld } from "@/components/HeaderWorld";
 import { BrandMark, GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
 import { Tilt } from "@/components/Tilt";
-import { luckyplan } from "@/data/luckyplan";
+import { luckyplans } from "@/data/luckyplans";
 import { profile } from "@/data/site";
 
-export type NavKey = "home" | "work" | "luckyplan" | "writing";
+export type NavKey = "home" | "work" | "luckyplans" | "writing";
 
 const navItems: { key: NavKey; label: string; href: string }[] = [
-  { key: "luckyplan", label: "LuckyPlan", href: "/projects/luckyplan" },
+  { key: "luckyplans", label: "LuckyPlans", href: "/projects/luckyplans" },
   { key: "work", label: "Work", href: "/projects" },
   { key: "writing", label: "Writing", href: "/blogs" },
 ];
@@ -56,7 +56,7 @@ function SiteFooter() {
             <p className="eyebrow">Contact</p>
             <h2>Have a system that needs to go live?</h2>
             <p>
-              I take on a small number of contract engagements alongside LuckyPlan: Web3 products,
+              I take on a small number of contract engagements alongside LuckyPlans: Web3 products,
               data and indexing pipelines, agent tooling, and full-stack delivery from scope to
               production.
             </p>
@@ -77,8 +77,8 @@ function SiteFooter() {
           <nav aria-label="Footer navigation">
             <Link href="/projects">Work</Link>
             <Link href="/blogs">Writing</Link>
-            <a href={luckyplan.url} target="_blank" rel="noreferrer">
-              LuckyPlan <ArrowUpRight size={14} aria-hidden="true" />
+            <a href={luckyplans.url} target="_blank" rel="noreferrer">
+              LuckyPlans <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <a href={profile.socials.github} target="_blank" rel="noreferrer">
               <GitHubIcon size={15} /> GitHub

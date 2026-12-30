@@ -45,7 +45,7 @@ export default async function BlogPostPage({ params }: Props) {
         <header className="page-hero">
           <div className="shell page-hero-inner">
             <Link className="crumb" href="/blogs">
-              <ArrowLeft size={15} aria-hidden="true" /> Building LuckyPlan
+              <ArrowLeft size={15} aria-hidden="true" /> Building LuckyPlans
             </Link>
             <p className="eyebrow">
               Part {post.part} · {post.partTitle} · Chapter {post.chapter}
@@ -108,9 +108,9 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="card aside-card">
               <h2>About the product</h2>
               <p style={{ marginTop: "0.6rem", color: "var(--muted)", fontSize: "0.88rem", lineHeight: 1.55 }}>
-                LuckyPlan is a research platform for perpetual-DEX trading that I design and build.
+                LuckyPlans is a research platform for perpetual-DEX trading that I design and build.
               </p>
-              <Link className="text-link" href="/projects/luckyplan" style={{ marginTop: "0.7rem", fontSize: "0.88rem" }}>
+              <Link className="text-link" href="/projects/luckyplans" style={{ marginTop: "0.7rem", fontSize: "0.88rem" }}>
                 Read the case study <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
